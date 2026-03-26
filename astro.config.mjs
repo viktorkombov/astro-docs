@@ -1,26 +1,24 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
-import starlight from '@astrojs/starlight';
+import { createDocsSite } from 'docs-template/integration';
 
 // https://astro.build/config
-export default defineConfig({
-	integrations: [
-		starlight({
-			title: 'My Docs',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
-			sidebar: [
-				{
-					label: 'Guides',
-					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
-					],
-				},
-				{
-					label: 'Reference',
-					autogenerate: { directory: 'reference' },
-				},
-			],
-		}),
+export default createDocsSite({
+	site: 'https://my-org.github.io/my-docs',
+	title: 'My Library',
+	description: 'Reference docs for My Library.',
+	platform: 'angular',   // drives CDN head entries + nav prefetch
+	navLang: 'en',         // 'en' | 'ja' | 'kr'
+	source: {
+		tocPath: './src/content/docs/toc.json',
+		docsDir: './src/content/docs',
+	},
+	sidebar: { exclude: [/^internal\//] },   // optional TOC excludes
+	head: [                                   // extra <head> entries after platform ones
 	],
+	// Extra Starlight options (logo, social, editLink, customCss, …)
+	starlight: {
+		logo: { src: './public/favicon.svg' },
+	},
+	// Extra Astro options (markdown, image, build, …)
+	markdown: { remarkPlugins: [] },
 });
