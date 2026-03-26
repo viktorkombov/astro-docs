@@ -12,7 +12,7 @@
   "dependencies": {
     "@astrojs/starlight": "^0.38.2",
     "astro": "^6.0.1",
-    "docs-template": "file:C:/Repos/docs/docs-template",
+    "docs-template": "file:C:/Users/dtsvetkov/Desktop/docs-template/docs-template",
     "sharp": "^0.34.2"
   },
   "devDependencies": {

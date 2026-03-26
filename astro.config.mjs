@@ -1,5 +1,12 @@
 // @ts-check
+import path from 'node:path';
 import { createDocsSite } from 'docs-template/integration';
+import { generateGridTopics, normalizeImagePaths } from './src/generate-grids.mjs';
+
+// Generate grid-specific pages from grids_templates/ before Astro starts.
+generateGridTopics(path.resolve('./src/content/docs'));
+// Rewrite relative ../images/ paths to /images/ so Astro can resolve them from public/.
+normalizeImagePaths(path.resolve('./src/content/docs'));
 
 // https://astro.build/config
 export default createDocsSite({
@@ -19,6 +26,8 @@ export default createDocsSite({
 	starlight: {
 		logo: { src: './public/favicon.svg' },
 	},
+	// Disable Astro image optimization — images are served statically from public/
+	image: { service: { entrypoint: 'astro/assets/services/noop' } },
 	// Extra Astro options (markdown, image, build, …)
 	markdown: { remarkPlugins: [] },
 });

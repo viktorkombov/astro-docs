@@ -1,0 +1,17 @@
+{
+  "development": {
+    "demosBaseUrl": "https://staging.infragistics.com/products/ignite-ui-angular/angular/components",
+    "angularApiUrl": "https://staging.infragistics.com/products/ignite-ui-angular/docs/typescript/latest",
+    "sassApiUrl": "https://staging.infragistics.com/products/ignite-ui-angular/angular/components"
+  },
+  "production": {
+    "demosBaseUrl": "https://www.infragistics.com/products/ignite-ui-angular/angular/components",
+    "angularApiUrl": "https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest",
+    "sassApiUrl": "https://www.infragistics.com/products/ignite-ui-angular/angular/components"
+  },
+  "staging": {
+    "demosBaseUrl": "https://staging.infragistics.com/products/ignite-ui-angular/angular/components",
+    "angularApiUrl": "https://staging.infragistics.com/products/ignite-ui-angular/docs/typescript/latest",
+    "sassApiUrl": "https://staging.infragistics.com/products/ignite-ui-angular/angular/components"
+  }
+}

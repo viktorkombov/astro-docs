@@ -1,9 +1,12 @@
 ---
 title: Cell Editing in Angular Data Grid - Ignite UI for Angular
-description: >-
-  The Grid is using in-cell editing. It has a default cell editing template, but it also lets you define your own custom
-  templates for update-data action. Try it now!
+_description: The Grid is using in-cell editing. It has a default cell editing template, but it also lets you define your own custom templates for update-data action. Try it now!
+_keywords: data manipulation, ignite ui for angular, infragistics, excel editing
+_license: commercial
 ---
+
+
+
 
 
 # Angular Grid Cell Editing
@@ -13,7 +16,14 @@ Ignite UI for Angular Grid component provides a great data manipulation capabili
 ## Angular Grid cell editing and edit templates Example
 
 
-<iframe height="650px" src="https://www.infragistics.com/angular-demos/grid/grid-editing/" title="Angular Grid cell editing and edit templates Example" loading="lazy"></iframe>
+
+<code-view style="height:650px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-editing/" alt="Angular Grid cell editing and edit templates Example">
+</code-view>
+
+
+
 
 <div class="divider--half"></div>
 
@@ -53,6 +63,7 @@ You can exit edit mode and **commit** the changes in one of the following ways:
 You can also modify the cell value through the IgxGrid API but only if primary key is defined:
 
 
+
 ```typescript
 public updateCell() {
     this.grid1.updateCell(newValue, rowID, 'ReorderLevel');
@@ -60,7 +71,11 @@ public updateCell() {
 ```
 
 
-Another way to update cell is directly through [`update`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxgridcell.html#update) method of [`IgxGridCell`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxgridcell.html):
+
+
+
+Another way to update cell is directly through [`update`]({environment:angularApiUrl}/classes/igxgridcell.html#update) method of [`IgxGridCell`]({environment:angularApiUrl}/classes/igxgridcell.html):
+
 
 
 ```typescript
@@ -73,11 +88,14 @@ public updateCell() {
 ```
 
 
+
+
+
 ### Cell Editing Templates
 
 You can see and learn more for default cell editing templates in the [general editing topic](editing.md#editing-templates).
 
-If you want to provide a custom template which will be applied when a cell is in edit mode, you can make use of the [`igxCellEditor` directive](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcelltemplatedirective.html). To do this, you need to pass an `ng-template` marked with the `igxCellEditor` directive and properly bind your custom control to the [`cell.editValue`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxgridcell.html#editValue):
+If you want to provide a custom template which will be applied when a cell is in edit mode, you can make use of the [`igxCellEditor` directive]({environment:angularApiUrl}/classes/igxcelltemplatedirective.html). To do this, you need to pass an `ng-template` marked with the `igxCellEditor` directive and properly bind your custom control to the [`cell.editValue`]({environment:angularApiUrl}/classes/igxgridcell.html#editValue):
 
 ```html
 <igx-column field="class" header="Class" [editable]="true">
@@ -94,12 +112,15 @@ If you want to provide a custom template which will be applied when a cell is in
 This code is used in the sample below which implements an [`IgxSelectComponent`](../select.md) in the cells of the `Race`, `Class` and `Alignment` columns.
 
 
-<iframe height="625px" src="https://www.infragistics.com/angular-demos/grid/grid-select/" title="Demo" loading="lazy"></iframe>
+<code-view style="height:625px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-select/" >
+</code-view>
 
 <div class="divider--half"></div>
 
 > [!NOTE]
-> Any changes made to the cell's [`editValue`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxgridcell.html#editValue) in edit mode, will trigger the appropriate [editing event](editing.md#event-arguments-and-sequence) on exit and apply to the [transaction state](batch-editing.md) (if transactions are enabled).
+> Any changes made to the cell's [`editValue`]({environment:angularApiUrl}/classes/igxgridcell.html#editValue) in edit mode, will trigger the appropriate [editing event](editing.md#event-arguments-and-sequence) on exit and apply to the [transaction state](batch-editing.md) (if transactions are enabled).
 > [!NOTE]
 > The cell template [`igxCell`](../grid/grid.md#cell-template) controls how a column's cells are shown when outside of edit mode.
 > The cell editing template directive `igxCellEditor`, handles how a column's cells in edit mode are displayed and controls the edited cell's edit value.
@@ -108,6 +129,7 @@ This code is used in the sample below which implements an [`IgxSelectComponent`]
 
 
 For more information on how to configure columns and their templates, you can see the documentation for [Grid Columns configuration](../grid/grid.md#angular-grid-column-configuration).
+
 
 
 ### Grid Excel Style Editing
@@ -184,7 +206,11 @@ Please check the full sample for further reference:
 
 ### Angular Grid Excel Style Editing Sample
 
-<iframe height="550px" src="https://www.infragistics.com/angular-demos/grid/grid-editing-excel-style/" title="Angular Grid Excel Style Editing Example" loading="lazy"></iframe>
+<code-view style="height:550px"
+           no-theming
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-editing-excel-style/" alt="Angular Grid Excel Style Editing Example">
+</code-view>
 
 
 Main benefits of the above approach include:
@@ -193,16 +219,18 @@ Main benefits of the above approach include:
 - Any non-data rows are skipped when navigating with `Enter`/`Shift+Enter`. This allows users to quickly cycle through their values.
 
 
+
 ## CRUD operations
 
 > [!NOTE]
 > Please keep in mind that when you perform some **CRUD operation** all of the applied pipes like **filtering**, **sorting** and **grouping** will be re-applied and your view will be automatically updated.
 
-The [`Grid`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html) provides a straightforward API for basic CRUD operations.
+The [`IgxGridComponent`]({environment:angularApiUrl}/classes/igxgridcomponent.html) provides a straightforward API for basic CRUD operations.
 
 ### Adding a new record
 
-The Grid component exposes the [`addRow`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#addRow) method which will add the provided data to the data source itself.
+The Grid component exposes the [`addRow`]({environment:angularApiUrl}/classes/igxgridcomponent.html#addRow) method which will add the provided data to the data source itself.
+
 
 
 ```typescript
@@ -213,9 +241,13 @@ this.grid.addRow(record);
 ```
 
 
+
+
+
 ### Updating data in the Grid
 
-Updating data in the Grid is achieved through [`updateRow`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#updateRow) and [`updateCell`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#updateCell) methods but **only if primary key for the grid is defined**. You can also directly update a cell and/or a row value through their respective `update` methods.
+Updating data in the Grid is achieved through [`updateRow`]({environment:angularApiUrl}/classes/igxgridcomponent.html#updateRow) and [`updateCell`]({environment:angularApiUrl}/classes/igxgridcomponent.html#updateCell) methods but **only if primary key for the grid is defined**. You can also directly update a cell and/or a row value through their respective `update` methods.
+
 
 
 ```typescript
@@ -234,9 +266,13 @@ row.update(newData);
 ```
 
 
+
+
+
 ### Deleting data from the Grid
 
-Please keep in mind that [`deleteRow()`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#deleteRow) method will remove the specified row only if primary key is defined.
+Please keep in mind that [`deleteRow()`]({environment:angularApiUrl}/classes/igxgridcomponent.html#deleteRow) method will remove the specified row only if primary key is defined.
+
 
 
 ```typescript
@@ -246,6 +282,9 @@ this.grid.deleteRow(this.selectedCell.cellID.rowID);
 const row = this.grid.getRowByIndex(rowIndex);
 row.delete();
 ```
+
+
+
 
 These can be wired to user interactions, not necessarily related to the **igx-grid**; for example, a button click:
 
@@ -258,7 +297,7 @@ These can be wired to user interactions, not necessarily related to the **igx-gr
 ### Cell validation on edit event
 
 Using the grid's editing events we can alter how the user interacts with the grid.
-In this example, we'll validate a cell based on the data entered in it by binding to the [`cellEdit`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#cellEdit) event. If the new value of the cell does not meet our predefined criteria, we'll prevent it from reaching the data source by cancelling the event (`event.cancel = true`). We'll also display a custom error message using [`IgxToast`](../toast.md).
+In this example, we'll validate a cell based on the data entered in it by binding to the [`cellEdit`]({environment:angularApiUrl}/classes/igxgridcomponent.html#cellEdit) event. If the new value of the cell does not meet our predefined criteria, we'll prevent it from reaching the data source by cancelling the event (`event.cancel = true`). We'll also display a custom error message using [`IgxToast`](../toast.md).
 
 The first thing we need to is bind to the grid's event:
 
@@ -270,6 +309,7 @@ The first thing we need to is bind to the grid's event:
 ```
 
 The `cellEdit` emits whenever **any** cell's value is about to be committed. In our `handleCellEdit` definition, we need to make sure that we check for our specific column before taking any action:
+
 
 
 ```typescript
@@ -292,15 +332,25 @@ export class MyGridEventsComponent {
 
 If the value entered in a cell under the **Ordered** column is larger than the available amount (the value under **Units in Stock**), the editing will be cancelled and a toast with an error message will be displayed.
 
+
+
+
 The result of the above validation being applied to our `igx-grid` can be seen in the below demo:
 
 
-<iframe height="650px" src="https://www.infragistics.com/angular-demos/grid/grid-editing-events/" title="Demo" loading="lazy"></iframe>
+<code-view style="height:650px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-editing-events/" >
+</code-view>
+
+
+
+
 
 
 ## Styling
 
-The IgxGrid allows for its cells to be styled through the [`Ignite UI for Angular Theme Library`](../themes/sass/component-themes.md). The grid's [`grid-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-grid-theme) exposes a wide range of properties, which allow users to style many different aspects of the grid.
+The IgxGrid allows for its cells to be styled through the [`Ignite UI for Angular Theme Library`](../themes/sass/component-themes.md). The grid's [`grid-theme`]({environment:sassApiUrl}/themes#function-grid-theme) exposes a wide range of properties, which allow users to style many different aspects of the grid.
 
 In the below steps, we are going to go over how you can style the grid's cell in edit mode and how you can scope those styles.
 
@@ -335,7 +385,7 @@ $color-palette: palette(
 
 ### Defining themes
 
-We can now define the theme using our palette. The cells are styled by the [`grid-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-grid-theme), so we can use that to generate a theme for our IgxGrid:
+We can now define the theme using our palette. The cells are styled by the [`grid-theme`]({environment:sassApiUrl}/themes#function-grid-theme), so we can use that to generate a theme for our IgxGrid:
 
 ```scss
 $custom-grid-theme: grid-theme(
@@ -359,7 +409,15 @@ The easiest way to apply our theme is with a `sass` `@include` statement in the 
 In addition to the steps above, we can also style the controls that are used for the cells' editing templates: [`input-group`](../input-group.md#styling), [`datepicker`](../date-picker.md#styling) & [`checkbox`](../checkbox.md#styling)
 
 
-<iframe height="650px" src="https://www.infragistics.com/angular-demos/grid/grid-editing-style/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:650px"
+           no-theming
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-editing-style/" >
+</code-view>
+
+
+
 
 
 >[!NOTE]
@@ -368,16 +426,16 @@ In addition to the steps above, we can also style the controls that are used for
 
 ## API References
 
-- [IgxGridCell](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxgridcell.html)
-- [Grid Styles](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-grid-theme)
-_[IgxGridRow](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxgridrow.html)
-- [IgxInputDirective](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxinputdirective.html)
-- [IgxDatePickerComponent](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxdatepickercomponent.html)
-- [IgxDatePickerComponent Styles](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-date-picker-theme)
-- [IgxCheckboxComponent](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcheckboxcomponent.html)
-- [IgxCheckboxComponent Styles](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-checkbox-theme)
-- [IgxOverlay](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/overlaysettings.html)
-- [IgxOverlay Styles](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-overlay-theme)
+- [IgxGridCell]({environment:angularApiUrl}/classes/igxgridcell.html)
+- [IgxGridComponent Styles]({environment:sassApiUrl}/themes#function-grid-theme)
+_[IgxGridRow]({environment:angularApiUrl}/classes/igxgridrow.html)
+- [IgxInputDirective]({environment:angularApiUrl}/classes/igxinputdirective.html)
+- [IgxDatePickerComponent]({environment:angularApiUrl}/classes/igxdatepickercomponent.html)
+- [IgxDatePickerComponent Styles]({environment:sassApiUrl}/themes#function-date-picker-theme)
+- [IgxCheckboxComponent]({environment:angularApiUrl}/classes/igxcheckboxcomponent.html)
+- [IgxCheckboxComponent Styles]({environment:sassApiUrl}/themes#function-checkbox-theme)
+- [IgxOverlay]({environment:angularApiUrl}/interfaces/overlaysettings.html)
+- [IgxOverlay Styles]({environment:sassApiUrl}/themes#function-overlay-theme)
 
 
 ## Additional Resources
@@ -385,7 +443,7 @@ _[IgxGridRow](https://www.infragistics.com/products/ignite-ui-angular/docs/types
 <div class="divider--half"></div>
 
 - [Build CRUD operations with igxGrid](../general/how-to/how-to-perform-crud.md)
-- [Grid overview](grid/grid.md)
+- [Grid overview](grid.md)
 - [Virtualization and Performance](virtualization.md)
 - [Paging](paging.md)
 - [Filtering](filtering.md)

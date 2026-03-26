@@ -1,24 +1,36 @@
 ---
 title: Row Dragging in Angular Data Grid - Ignite UI for Angular
-description: >-
-  Row dragging in Angular Data Grid is used to quickly rearrange rows by dragging them with the mouse. See how to
-  configure row dragging in your project.
+_description: Row dragging in Angular Data Grid is used to quickly rearrange rows by dragging them with the mouse. See how to configure row dragging in your project.
+_keywords: angular drag component, material component, ignite ui for angular, infragistics
+_license: commercial
 ---
+
+
+
 
 
 # Row Dragging in Angular Grid
 
-In Ignite UI for Angular Grid, **RowDrag** is initialized on the root `igx-grid` component and is configurable via the [`rowDraggable`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#rowDraggable) input. Enabling row dragging provides users with a row drag-handle with which they can initiate dragging of a row.
+In Ignite UI for Angular Grid, **RowDrag** is initialized on the root `igx-grid` component and is configurable via the [`rowDraggable`]({environment:angularApiUrl}/classes/igxgridcomponent.html#rowDraggable) input. Enabling row dragging provides users with a row drag-handle with which they can initiate dragging of a row.
 
 ## Angular Grid Row Drag Example
 
 
-<iframe height="550px" src="https://www.infragistics.com/angular-demos/grid/grid-row-drag-base/" title="Angular Grid Row Drag Example" loading="lazy"></iframe>
+
+<code-view style="height:550px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-row-drag-base/" alt="Angular Grid Row Drag Example">
+</code-view>
+
+
+
+
+
 
 
 ## Configuration
 
-In order to enable row-dragging for your `igx-grid`, all you need to do is set the grid's [`rowDraggable`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#rowDraggable) to **`true`**. Once this is enabled, a row-drag handle will be displayed on each row. This handle can be used to initiate row dragging.
+In order to enable row-dragging for your `igx-grid`, all you need to do is set the grid's [`rowDraggable`]({environment:angularApiUrl}/classes/igxgridcomponent.html#rowDraggable) to **`true`**. Once this is enabled, a row-drag handle will be displayed on each row. This handle can be used to initiate row dragging.
 
 ```html
 <igx-grid [rowDraggable]="true">
@@ -26,12 +38,14 @@ In order to enable row-dragging for your `igx-grid`, all you need to do is set t
 </igx-grid>
 ```
 
-Clicking on the drag-handle and _moving the cursor_ while holding down the button will cause the grid's [`rowDragStart`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#rowDragStart) event to fire. Releasing the click at any time will cause [`rowDragEnd`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#rowDragEnd) event to fire.
+Clicking on the drag-handle and _moving the cursor_ while holding down the button will cause the grid's [`rowDragStart`]({environment:angularApiUrl}/classes/igxgridcomponent.html#rowDragStart) event to fire. Releasing the click at any time will cause [`rowDragEnd`]({environment:angularApiUrl}/classes/igxgridcomponent.html#rowDragEnd) event to fire.
 
 Below, you can find a walkthrough on how to configure an `igx-grid` to support row dragging and how to properly handle the drop event.
 
 
+
 In this example, we'll handle dragging a row from one grid to another, removing it from the first data source and adding it to the second.
+
 
 ### Drop Areas
 
@@ -52,6 +66,7 @@ import { ..., IgxDragDropModule } from 'igniteui-angular/directives';
 Then, in our template, we define a drop-area using the directive's selector:
 
 
+
 In this case, our drop-area will be a whole second grid where we'll drop the rows.
 
 ```html
@@ -70,7 +85,8 @@ Since the grid will initially be empty, we also define a template that will be m
 ```
 
 
-You may enable animation when a row is dropped on a non-droppable area using the `animation` parameter of the [`rowDragEnd`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#rowDragEnd) event. If set to true, the dragged row will animate back to its' original position when dropped over a non-droppable area.
+
+You may enable animation when a row is dropped on a non-droppable area using the `animation` parameter of the [`rowDragEnd`]({environment:angularApiUrl}/classes/igxgridcomponent.html#rowDragEnd) event. If set to true, the dragged row will animate back to its' original position when dropped over a non-droppable area.
 
 You may enable animation like this:
 
@@ -86,7 +102,7 @@ export class IgxGridRowDragComponent {
 
 ### Drop Area Event Handlers
 
-Once we've defined our drop-area in the template, we have to declare our handlers for the `igxDrop`'s [`enter`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxdropdirective.html#enter), [`leave`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxdropdirective.html#leave) and [`dropped`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxdropdirective.html#dropped) events in our component's `.ts` file.
+Once we've defined our drop-area in the template, we have to declare our handlers for the `igxDrop`'s [`enter`]({environment:angularApiUrl}/classes/igxdropdirective.html#enter), [`leave`]({environment:angularApiUrl}/classes/igxdropdirective.html#leave) and [`dropped`]({environment:angularApiUrl}/classes/igxdropdirective.html#dropped) events in our component's `.ts` file.
 
 First, let's take a look at our `enter` and `leave` handlers. In those methods, we just want to change the icon of the drag's _ghost_ so we can indicate to the user that they are above an area that allows them to drop the row:
 
@@ -115,6 +131,7 @@ The `changeGhostIcon` **private** method just changes the icon inside of the dra
 The icons themselves are from the [`material` font set](https://material.io/tools/icons/) and are defined in a separate **`enum`**:
 
 
+
 ```typescript
 enum DragIcon {
     DEFAULT = 'drag_indicator',
@@ -123,7 +140,10 @@ enum DragIcon {
 ```
 
 
+
 Next, we have to define what should happen when the user actually _drops_ the row inside of the drop-area.
+
+
 
 
 ```typescript
@@ -142,6 +162,7 @@ We define a reference to each of our grids via the `ViewChild` decorator and the
 
 - add a row to the `targetGrid` that contains the data of the row being dropped
 - remove the dragged row from the `sourceGrid`
+
 
 > [!NOTE]
 > When using row data from the event arguments (`args.dragData.data`) or any other row property, note that the entire row is passed in the arguments as a reference, which means that you must clone the data you need, if you want to distinguish it from the one in the source grid.
@@ -167,14 +188,22 @@ The result of the configuration can be seem below in a `igx-grid` with row dragg
 #### Example Demo
 
 
-<iframe height="600px" src="https://www.infragistics.com/angular-demos/grid/grid-multiple-row-drag/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:600px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-multiple-row-drag/" >
+</code-view>
 
 <div class="divider--half"></div>
 
 
+
+
+
+
 ### Templating the drag icon
 
-The drag handle icon can be templated using the grid's [`dragIndicatorIconTemplate`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#dragIndicatorIconTemplate). In the example we're building, let's change the icon from the default one (`drag_indicator`) to `drag_handle`.
+The drag handle icon can be templated using the grid's [`dragIndicatorIconTemplate`]({environment:angularApiUrl}/classes/igxgridcomponent.html#dragIndicatorIconTemplate). In the example we're building, let's change the icon from the default one (`drag_indicator`) to `drag_handle`.
 To do so, we can use the `igxDragIndicatorIcon` to pass a template inside of the `igx-grid`'s body:
 
 ```html
@@ -197,19 +226,30 @@ enum DragIcon {
 ```
 
 
+
 Once our drop handlers are properly configured, we're good to go!
 The result of the configuration can be seem below:
+
 
 #### Example Demo
 
 
-<iframe height="550px" src="https://www.infragistics.com/angular-demos/grid/grid-row-drag-to-grid/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:550px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-row-drag-to-grid/" >
+</code-view>
 
 
 <div class="divider--half"></div>
 
 
+
+
+
+
 ## Application Demo
+
 
 
 ### Using Row Drag Events
@@ -218,11 +258,15 @@ The following demo demonstrates how to use row drag event information to change 
 Try to drag moons from the grid and drop them to their corresponding planets. Row drag ghost background is dynamically changed, depending on the hovered planet. If you succeed then the row in the grid will be selected and dragging will be disabled for it. Clicking planets will give you useful information.
 
 
-<iframe height="560px" src="https://www.infragistics.com/angular-demos/grid/grid-row-drag/" title="Demo" loading="lazy"></iframe>
+<code-view style="height:560px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-row-drag/" >
+</code-view>
 
 
 > [!NOTE]
 > The classes applied to the row drag ghost, used in the demo above, are using ::ng-deep modifier, because row drag is an internal grid feature and cannot be accessed on application level, due to the CSS encapsulation.
+
 
 ### Row Reordering Demo
 
@@ -231,11 +275,16 @@ With the help of the grid's row drag events and the `igxDrop` directive, you can
 Since all of the actions will be happening _inside_ of the grid's body, that's where you have to attach the `igxDrop` directive:
 
 
+
 ```html
 <igx-grid #grid [data]="data" [rowDraggable]="true" [primaryKey]="'ID'" igxDrop (dropped)="onDropAllowed($event)">
     ...
 </igx-grid>
 ```
+
+
+
+
 
 
 > [!NOTE]
@@ -248,7 +297,10 @@ Once `rowDraggable` is enabled and a drop zone has been defined, you need to imp
 - If so, on which _other_ row was the dragged row dropped?
 - Once you've found the _target_ row, swap the records' places in the `data` array
 
+
+
 Below, you can see this implemented in the component's `.ts` file:
+
 
 
 ```typescript
@@ -277,13 +329,23 @@ export class GridRowReorderComponent {
 ```
 
 
+
+
+
 With these few easy steps, you've configured a grid that allows reordering rows via drag/drop! You can see the above code in action in the following demo.
 
 Holding onto the drag icon will allow you to move a row anywhere in the grid:
 
-<iframe height="830px" src="https://www.infragistics.com/angular-demos/grid/grid-row-reorder/" title="Demo" loading="lazy"></iframe>
+<code-view style="height:830px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-row-reorder/" >
+</code-view>
+
+
+
 
 <div class="divider--half"></div>
+
 
 
 ### Improving UX in row drag scenarios
@@ -323,7 +385,7 @@ class MyRowGhostComponent {
 }
 ```
 
-Finally, we create a method that will be used to handle the [`IgxDragDirective.dragMove`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxdragdirective.html#dragMove) event (emitted for the dragged row). The method will change the value of the property used in the `igxRowDragGhost` template and force a rerender.
+Finally, we create a method that will be used to handle the [`IgxDragDirective.dragMove`]({environment:angularApiUrl}/classes/igxdragdirective.html#dragMove) event (emitted for the dragged row). The method will change the value of the property used in the `igxRowDragGhost` template and force a rerender.
 We want to subscribe to the `dragMove` event only of the specific row we're dragging and unsubscribe from it (to prevent memory leaks) each time a row is dropped.
 
 ```typescript
@@ -375,7 +437,7 @@ class MyRowGhostComponent {
 
 In the demo in the next section you see how you can display an indicator of where the dragged row would be dropped. You can customize this indicator as you like - it may be a placeholder row, placed at the position where the dragged row would be dropped, a border style indicating if the dragged row would be dropped above or below the currently hovered row, etc.
 
-In order to track the position of the cursor, we bind to the `dragMove` event of the [`IgxDragDirective`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxdragdirective.html#dragMove) when we start dragging a row.
+In order to track the position of the cursor, we bind to the `dragMove` event of the [`IgxDragDirective`]({environment:angularApiUrl}/classes/igxdragdirective.html#dragMove) when we start dragging a row.
 
 > [!NOTE]
 > Make sure that there is a `primaryKey` specified for the grid! The logic needs an unique identifier for the rows so they can be properly reordered
@@ -517,7 +579,11 @@ class MyGridScrollComponent {
 
 Following is the example of both scenarios described above - showing a drop indicator and scrolling the viewport when border's edge is reached.
 
-<iframe height="830px" src="https://www.infragistics.com/angular-demos/grid/grid-drop-indicator/" title="Demo" loading="lazy"></iframe>
+<code-view style="height:830px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-drop-indicator/" >
+</code-view>
+
 
 <div class="divider--half"></div>
 
@@ -527,16 +593,16 @@ Currently, there are no known limitations for the `rowDraggable` directive.
 
 ## API References
 
-- [rowDraggable](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#rowDraggable)
-- [rowDragStart](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#rowDragStart)
-- [rowDragEnd](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#rowDragEnd)
-- [Grid](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html)
+- [rowDraggable]({environment:angularApiUrl}/classes/igxgridcomponent.html#rowDraggable)
+- [rowDragStart]({environment:angularApiUrl}/classes/igxgridcomponent.html#rowDragStart)
+- [rowDragEnd]({environment:angularApiUrl}/classes/igxgridcomponent.html#rowDragEnd)
+- [IgxGridComponent]({environment:angularApiUrl}/classes/igxgridcomponent.html)
 
 ## Additional Resources
 
 <div class="divider--half"></div>
 
-- [Grid Overview](grid/grid.md)
+- [Grid Overview](grid.md)
 
 <div class="divider--half"></div>
 Our community is active and always welcoming to new ideas.

@@ -1,6 +1,8 @@
 ---
 title: Cascading combos in Angular Grid Grid - Infragistics
-description: Grid with Cascading Combos. See the sample here.
+_description: Grid with Cascading Combos. See the sample here.
+_keywords: angular cascading combos with grid, ignite ui for angular, infragistics
+_license: commercial
 ---
 
 # Angular Grid with Cascading Combos
@@ -12,11 +14,15 @@ The Grid's Editing functionality provides with the opportunity to use [Cascading
 The sample below demonstrates how `Grid` works with nested `Cascading Combos`.
 
 
-<iframe height="500px" src="https://www.infragistics.com/angular-demos/grid/grid-cascading-combos/" title="Angular Grid Batch Editing and Transactions Example" loading="lazy"></iframe>
+<code-view style="height:500px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-cascading-combos/" alt="Angular Grid Batch Editing and Transactions Example">
+</code-view>
+
 
 ## Setup
 
-In order enable column editing, make sure [`editable`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#editable) property is set to **true**.
+In order enable column editing, make sure [`editable`]({environment:angularApiUrl}/classes/igxcolumncomponent.html#editable) property is set to **true**.
 
 Once the column editing is enabled, you can start by adding your [Single Select ComboBox](../simple-combo.md). Please note that here in order to have only one single selection available, you will need to use [igxSimpleCombo](../simple-combo.md) instead of modifying the igxCombo.
 
@@ -35,9 +41,9 @@ import { IgxSimpleComboModule } from 'igniteui-angular/simple-combo';
 export class AppModule {}
 ```
 
-Then, in the template, you should bind the combos [igx-simple-combo](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxsimplecombocomponent.html) to some data.
+Then, in the template, you should bind the combos [igx-simple-combo]({environment:angularApiUrl}/classes/igxsimplecombocomponent.html) to some data.
 
-- `displayKey` - _Required for object arrays_ - Specifies which property will be used for the items' text. If no value is specified for [displayKey](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxSimpleComboComponent.html#displayKey), the simple combobox will use the specified `valueKey` (if any).
+- `displayKey` - _Required for object arrays_ - Specifies which property will be used for the items' text. If no value is specified for [displayKey]({environment:angularApiUrl}/classes/IgxSimpleComboComponent.html#displayKey), the simple combobox will use the specified `valueKey` (if any).
 
 ```typescript
 export class MySimpleComboComponent implements OnInit {
@@ -55,7 +61,7 @@ export class MySimpleComboComponent implements OnInit {
 }
 ```
 
-In order to handle the selection change, we need [selectionChanging()](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxComboComponent.html#selectionChanging). The emitted event arguments, [IComboSelectionChangingEventArgs](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/icomboselectionchangingeventargs.html), contain information about the selection prior to the change, the current selection and the items that were added or removed. Therefore, it will filter the values based on the selection of the previous combo.
+In order to handle the selection change, we need [selectionChanging()]({environment:angularApiUrl}/classes/IgxComboComponent.html#selectionChanging). The emitted event arguments, [IComboSelectionChangingEventArgs]({environment:angularApiUrl}/interfaces/icomboselectionchangingeventargs.html), contain information about the selection prior to the change, the current selection and the items that were added or removed. Therefore, it will filter the values based on the selection of the previous combo.
 
 ```html
 <igx-combo [data]="countriesData" (selectionChanging)="countryChanging($event)"></igx-combo>
@@ -70,7 +76,7 @@ public countryChanging(event: IComboSelectionChangeEventArgs) {
 ```
 
 And lastly, adding the [Linear Progress](../linear-progress.md), which is required while loading the list of data.
-The [`id`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxlinearprogressbarcomponent.html#id) is necessary to set the value of `id` attribute.
+The [`id`]({environment:angularApiUrl}/classes/igxlinearprogressbarcomponent.html#id) is necessary to set the value of `id` attribute.
 
 ```html
  <igx-linear-bar 
@@ -84,10 +90,10 @@ The [`id`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescri
 
 <div class="divider--half"></div>
 
-- [IgxSimpleComboComponent](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxsimplecombocomponent.html)
-- [IgxComboComponent Styles](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-combo-theme)
-- [IgxLinearProgressBarComponent](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxlinearprogressbarcomponent.html)
-- [IgxLinearProgressBarComponent Styles](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-progress-linear-theme)
+- [IgxSimpleComboComponent]({environment:angularApiUrl}/classes/igxsimplecombocomponent.html)
+- [IgxComboComponent Styles]({environment:sassApiUrl}/themes#function-combo-theme)
+- [IgxLinearProgressBarComponent]({environment:angularApiUrl}/classes/igxlinearprogressbarcomponent.html)
+- [IgxLinearProgressBarComponent Styles]({environment:sassApiUrl}/themes#function-progress-linear-theme)
 
 ## Additional Resources
 

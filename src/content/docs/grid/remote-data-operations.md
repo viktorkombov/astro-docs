@@ -1,9 +1,12 @@
 ---
 title: Angular Grid Remote Data Operations - Ignite UI for Angular
-description: >-
-  Start using Angular remote data operations like remote filtering, remote sorting, and remote scrolling to load data
-  from a server with Ignite UI for Angular.
+_description: Start using Angular remote data operations like remote filtering, remote sorting, and remote scrolling to load data from a server with Ignite UI for Angular.
+_keywords: angular remote data operations, ignite ui for angular, infragistics
+_license: commercial
 ---
+
+
+
 
 
 # Angular Grid Remote Data Operations
@@ -11,21 +14,29 @@ description: >-
 The Ignite UI for Angular Grid supports remote data operations such as remote virtualization, remote sorting, remote filtering and others. This allows the developer to perform these tasks on a server, retrieve the data that is produced and display it in the Grid.
 
 
+
 ## Angular Grid Remote Data Operations Overview Example
 
 
-<iframe height="500px" src="https://www.infragistics.com/angular-demos/grid/grid-remote-filtering/" title="Angular Grid Remote Data Operations Overview Example" loading="lazy"></iframe>
+<code-view style="height:500px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-remote-filtering/" alt="Angular Grid Remote Data Operations Overview Example">
+</code-view>
+
+
+
 
 
 By default, the Grid uses its own logic for performing data operations.
 You can perform these tasks remotely and feed the resulting data to the Grid by taking advantage of certain inputs and events, which are exposed by the Grid.
 
 
+
 ## Remote Virtualization
 
-The [IgxGrid](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html) supports the scenario in which the data chunks are requested from a remote service, exposing the behavior implemented in the [`igxForOf`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxforofdirective.html) directive it uses internally.
+The [IgxGrid]({environment:angularApiUrl}/classes/igxgridcomponent.html) supports the scenario in which the data chunks are requested from a remote service, exposing the behavior implemented in the [`igxForOf`]({environment:angularApiUrl}/classes/igxforofdirective.html) directive it uses internally.
 
-To utilize this feature, you need to subscribe to the [`dataPreLoad`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#dataPreLoad) output so that you make the appropriate request based on the arguments received, as well as set the public [IgxGrid](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html) property [`totalItemCount`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#totalItemCount) with the respective information coming from the service.
+To utilize this feature, you need to subscribe to the [`dataPreLoad`]({environment:angularApiUrl}/classes/igxgridcomponent.html#dataPreLoad) output so that you make the appropriate request based on the arguments received, as well as set the public [IgxGrid]({environment:angularApiUrl}/classes/igxgridcomponent.html) property [`totalItemCount`]({environment:angularApiUrl}/classes/igxgridcomponent.html#totalItemCount) with the respective information coming from the service.
 
 ```html
 <igx-grid #grid [data]="remoteData | async" [autoGenerate]="false"
@@ -60,15 +71,18 @@ public processData(reset) {
 }
 ```
 
-When requesting data, you need to utilize the [`IForOfState`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/iforofstate.html) interface, which provides the [`startIndex`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/iforofstate.html#startIndex) and [`chunkSize`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/iforofstate.html#chunkSize) properties.
+When requesting data, you need to utilize the [`IForOfState`]({environment:angularApiUrl}/interfaces/iforofstate.html) interface, which provides the [`startIndex`]({environment:angularApiUrl}/interfaces/iforofstate.html#startIndex) and [`chunkSize`]({environment:angularApiUrl}/interfaces/iforofstate.html#chunkSize) properties.
 
 >[!NOTE]
->The first [`chunkSize`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/iforofstate.html#chunkSize) will always be 0 and should be determined by you based on the specific application scenario.
+>The first [`chunkSize`]({environment:angularApiUrl}/interfaces/iforofstate.html#chunkSize) will always be 0 and should be determined by you based on the specific application scenario.
 
 ### Remote Virtualization Demo
 
 
-<iframe height="550px" src="https://www.infragistics.com/angular-demos/grid/grid-sample-4/" title="Angular Grid Remote Data Operations Overview Example" loading="lazy"></iframe>
+<code-view style="height:550px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-sample-4/" alt="Angular Grid Remote Data Operations Overview Example">
+</code-view>
 
 
 ## Infinite Scroll
@@ -123,12 +137,15 @@ public handlePreLoad() {
 
 ### Infinite Scroll Demo
 
-<iframe height="510px" src="https://www.infragistics.com/angular-demos/grid/grid-sample-5/" title="Demo" loading="lazy"></iframe>
+<code-view style="height:510px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-sample-5/" >
+</code-view>
 
 
 ## Remote Sorting/Filtering
 
-To provide remote sorting and filtering, you need to subscribe to the [`dataPreLoad`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#dataPreLoad), [`sortingExpressionsChange`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#sortingExpressionsChange) and [`filteringExpressionsTreeChange`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filteringexpressionstreechange) outputs, so that you make the appropriate request based on the arguments received, as well as set the public [IgxGrid](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html) property [`totalItemCount`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#totalItemCount) with the respective information coming from the service.
+To provide remote sorting and filtering, you need to subscribe to the [`dataPreLoad`]({environment:angularApiUrl}/classes/igxgridcomponent.html#dataPreLoad), [`sortingExpressionsChange`]({environment:angularApiUrl}/classes/igxgridcomponent.html#sortingExpressionsChange) and [`filteringExpressionsTreeChange`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filteringexpressionstreechange) outputs, so that you make the appropriate request based on the arguments received, as well as set the public [IgxGrid]({environment:angularApiUrl}/classes/igxgridcomponent.html) property [`totalItemCount`]({environment:angularApiUrl}/classes/igxgridcomponent.html#totalItemCount) with the respective information coming from the service.
 
 We will also take advantage of the **rxjs** `debounceTime` function, which emits a value from the source Observable only after a particular time span has passed without another source emission. This way the remote operation will be triggered only when the specified amount of time has passed without the user interrupting it.
 
@@ -160,7 +177,7 @@ public ngAfterViewInit() {
 }
 ```
 
-When remote sorting and filtering are provided, usually we do not need the built-in sorting and filtering of the grid. We can disable them by setting the [`sortStrategy`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#sortStrategy) and the [`filterStrategy`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filterStrategy) inputs of the grid to the `NoopSortingStrategy` and the `NoopFilteringStrategy` respective instances.
+When remote sorting and filtering are provided, usually we do not need the built-in sorting and filtering of the grid. We can disable them by setting the [`sortStrategy`]({environment:angularApiUrl}/classes/igxgridcomponent.html#sortStrategy) and the [`filterStrategy`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filterStrategy) inputs of the grid to the `NoopSortingStrategy` and the `NoopFilteringStrategy` respective instances.
 
 ```html
 <igx-grid #grid [data]="remoteData | async" [height]="'500px'" [width]="'100%'" [autoGenerate]='false'
@@ -184,10 +201,15 @@ public noopSortStrategy = NoopSortingStrategy.instance();
 You can see the result of the code from above at the beginning of this article in the [Demo](#angular-grid-remote-data-operations-overview-example) section.
 
 
+
+
+
+
 ### Unique Column Values Strategy
 
 
-The list items inside the Excel Style Filtering dialog represent the unique values for the respective column. The Grid generates these values based on its data source by default. In case of remote filtering, the grid data does not contain all the data from the server. In order to provide the unique values manually and load them on demand, we can take advantage of the Grid's [`uniqueColumnValuesStrategy`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#uniqueColumnValuesStrategy) input. This input is actually a method that provides three arguments:
+
+The list items inside the Excel Style Filtering dialog represent the unique values for the respective column. The Grid generates these values based on its data source by default. In case of remote filtering, the grid data does not contain all the data from the server. In order to provide the unique values manually and load them on demand, we can take advantage of the Grid's [`uniqueColumnValuesStrategy`]({environment:angularApiUrl}/classes/igxgridcomponent.html#uniqueColumnValuesStrategy) input. This input is actually a method that provides three arguments:
 
 - **column**  - The respective column instance.
 - **filteringExpressionsTree** - The filtering expressions tree, which is reduced based on the respective column.
@@ -196,7 +218,8 @@ The list items inside the Excel Style Filtering dialog represent the unique valu
 The developer can manually generate the necessary unique column values based on the information, that is provided by the **column** and the **filteringExpressionsTree** arguments and then invoke the **done** callback.
 
 > [!NOTE]
-> When the [`uniqueColumnValuesStrategy`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#uniqueColumnValuesStrategy) input is provided, the default unique values generating process in the excel style filtering will not be used.
+> When the [`uniqueColumnValuesStrategy`]({environment:angularApiUrl}/classes/igxgridcomponent.html#uniqueColumnValuesStrategy) input is provided, the default unique values generating process in the excel style filtering will not be used.
+
 
 
 ```html
@@ -217,7 +240,13 @@ public columnValuesStrategy = (column: ColumnType,
 ### Unique Column Values Strategy Demo
 
 
-<iframe height="800px" src="https://www.infragistics.com/angular-demos/grid/grid-excel-style-filtering-load-on-demand/" title="Demo" loading="lazy"></iframe>
+<code-view style="height:800px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-excel-style-filtering-load-on-demand/" >
+</code-view>
+
+
+
 
 
 In order to provide a custom loading template for the excel style filtering, we can use the `igxExcelStyleLoading` directive:
@@ -298,11 +327,16 @@ export class RemotePagingGridSample implements OnInit, AfterViewInit, OnDestroy 
 ```
 
 
+
+
+
+
 Now we can choose between setting-up our own _custom paging template_ or using the default one that the `igx-paginator` provides. Let's first take a look what is necessary to set-up remote paging by using the _default paging template_.
 
 ### Remote paging with default template
 
-If you want to use the _default paging template_ you need to set the Paginator's [`totalRecords`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxPaginatorComponent.html#totalRecords) property, only then the grid will be able to calculate the _total page number_ based on total remote records. When performing a remote pagination the Paginator will pass to the Grid only the data for the current page, so the grid will not try to paginate the provided data source. That's why we should set Grid's [`pagingMode`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#pagingMode) property to _GridPagingMode.remote_. Also it is necessary to either subscribe to [`pagingDone`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxPaginatorComponent.html#pagingDone) or [`perPageChange`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxPaginatorComponent.html#perPageChange) events in order to fetch the data from your remote service, it depends on the use case which event will be used.
+If you want to use the _default paging template_ you need to set the Paginator's [`totalRecords`]({environment:angularApiUrl}/classes/IgxPaginatorComponent.html#totalRecords) property, only then the grid will be able to calculate the _total page number_ based on total remote records. When performing a remote pagination the Paginator will pass to the Grid only the data for the current page, so the grid will not try to paginate the provided data source. That's why we should set Grid's [`pagingMode`]({environment:angularApiUrl}/classes/igxgridcomponent.html#pagingMode) property to _GridPagingMode.remote_. Also it is necessary to either subscribe to [`pagingDone`]({environment:angularApiUrl}/classes/IgxPaginatorComponent.html#pagingDone) or [`perPageChange`]({environment:angularApiUrl}/classes/IgxPaginatorComponent.html#perPageChange) events in order to fetch the data from your remote service, it depends on the use case which event will be used.
+
 
 
 ```html
@@ -314,6 +348,9 @@ If you want to use the _default paging template_ you need to set the Paginator's
     </igx-paginator>
 </igx-grid>
 ```
+
+
+
 
 
 ```typescript
@@ -354,12 +391,20 @@ public paginate(page: number) {
 ```
 
 
-<iframe height="620px" src="https://www.infragistics.com/angular-demos/grid/remote-paging-default-template/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:620px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/remote-paging-default-template/" >
+</code-view>
+
+
+
 
 
 ### Remote Paging with custom igx-paginator-content
 
-When we define a custom paginator content we need to define the content in a way to get the data only for the requested page and to pass the correct **skip** and **top** parameters to the remote service according to the selected page and items [`perPage`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxPaginatorComponent.html#perPage). We are going to use the `<igx-paginator>` in order to ease our example configuration, along with the [`IgxPageSizeSelectorComponent`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxPageSizeSelectorComponent.html) and [`IgxPageNavigationComponent`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxPageNavigationComponent.html) that were introduced - `igx-page-size` will add the per page dropdown and label and `igx-page-nav` will add the navigation action buttons and labels.
+When we define a custom paginator content we need to define the content in a way to get the data only for the requested page and to pass the correct **skip** and **top** parameters to the remote service according to the selected page and items [`perPage`]({environment:angularApiUrl}/classes/IgxPaginatorComponent.html#perPage). We are going to use the `<igx-paginator>` in order to ease our example configuration, along with the [`IgxPageSizeSelectorComponent`]({environment:angularApiUrl}/classes/IgxPageSizeSelectorComponent.html) and [`IgxPageNavigationComponent`]({environment:angularApiUrl}/classes/IgxPageNavigationComponent.html) that were introduced - `igx-page-size` will add the per page dropdown and label and `igx-page-nav` will add the navigation action buttons and labels.
+
 
 
 ```html
@@ -408,8 +453,12 @@ public perPageChange(perPage: number) {
 ```
 
 
+
+
+
 >[!NOTE]
 > In order the Remote Paging to be configured properly a `GridPagingMode.Remote` should be set:
+
 
 
 ```html
@@ -417,6 +466,9 @@ public perPageChange(perPage: number) {
 ...
 public mode = GridPagingMode.Remote;
 ```
+
+
+
 
 
 The last step will be to declare the paginator content based on your requirements.
@@ -432,7 +484,16 @@ The last step will be to declare the paginator content based on your requirement
 After all the changes above, the following result will be achieved.
 
 
-<iframe height="620px" src="https://www.infragistics.com/angular-demos/grid/grid-remote-paging-sample/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:620px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-remote-paging-sample/" >
+</code-view>
+
+
+
+
+
 
 
 ### Remote Paging with custom paginator
@@ -440,7 +501,10 @@ After all the changes above, the following result will be achieved.
 In some cases you may want to define your own paging behavior and this is when we can take advantage of the Paging template and add our custom logic along with it. We are going to extend the Remote Paging example in order to demonstrate this:
 
 
-<iframe height="620px" src="https://www.infragistics.com/angular-demos/grid/grid-custom-remote-paging-sample/" title="Demo" loading="lazy"></iframe>
+<code-view style="height:620px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-custom-remote-paging-sample/" >
+</code-view>
 
 
 Below you will find the methods that we've defined in order to implement our own `next` and `previous` page actions.
@@ -491,6 +555,9 @@ public paginate(page: number, recalculate = false) {
 ```
 
 
+
+
+
 ### Remote Paging with Batch editing
 
 With the examples so far we clarified how to set up the IgxGrid with remote data. Now, let's focus on enabling batch editing for the grid by following the [Batch Editing topic/guide](batch-editing.md).
@@ -538,7 +605,11 @@ As you can see in the **paginate** method, custom pagination logic is performed,
 
 #### Remote Paging with Batch Editing Demo
 
-<iframe height="620px" src="https://www.infragistics.com/angular-demos/grid/remote-paging-batch-editing/" title="Demo" loading="lazy"></iframe>
+<code-view style="height:620px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/remote-paging-batch-editing/" >
+</code-view>
+
 
 
 ## Known Issues and Limitations
@@ -548,22 +619,22 @@ As you can see in the **paginate** method, custom pagination logic is performed,
   - Row Expand/collapse
   - Row Editing
   - Row Pinning
-- In remote data scenarios, when the grid has a `primaryKey` set, [`rowSelectionChanging.oldSelection`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/IRowSelectionEventArgs.html#oldSelection) event argument will not contain the full row data object for the rows that are currently out of the data view. In this case, `rowSelectionChanging.oldSelection` object will contain only one property, which is the `primaryKey` field. For the rest of the rows, currently in the data view, `rowSelectionChanging.oldSelection` will contain the whole row data.
+- In remote data scenarios, when the grid has a `primaryKey` set, [`rowSelectionChanging.oldSelection`]({environment:angularApiUrl}/interfaces/IRowSelectionEventArgs.html#oldSelection) event argument will not contain the full row data object for the rows that are currently out of the data view. In this case, `rowSelectionChanging.oldSelection` object will contain only one property, which is the `primaryKey` field. For the rest of the rows, currently in the data view, `rowSelectionChanging.oldSelection` will contain the whole row data.
 
 ## API References
 
 <div class="divider--half"></div>
 
-- [IgxPaginatorComponent API](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxPaginatorComponent.html)
-- [Grid API](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html)
-- [Grid Styles](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-grid-theme)
+- [IgxPaginatorComponent API]({environment:angularApiUrl}/classes/IgxPaginatorComponent.html)
+- [IgxGridComponent API]({environment:angularApiUrl}/classes/igxgridcomponent.html)
+- [IgxGridComponent Styles]({environment:sassApiUrl}/themes#function-grid-theme)
 
 ## Additional Resources
 
 <div class="divider--half"></div>
 
 - [Paging](paging.md)
-- [Grid overview](grid/grid.md)
+- [Grid overview](grid.md)
 - [Virtualization and Performance](virtualization.md)
 - [Filtering](filtering.md)
 - [Sorting](sorting.md)

@@ -1,9 +1,12 @@
 ---
 title: Angular Grid Filter - Ignite UI for Angular
-description: >-
-  Start using angular filter to return specific data with Ignite UI for Angular. Check the advanced filtering options,
-  including data-type Excel-style filtering.
+_description: Start using angular filter to return specific data with Ignite UI for Angular. Check the advanced filtering options, including data-type Excel-style filtering.
+_keywords: angular filter, ignite ui for angular, infragistics
+_license: commercial
 ---
+
+
+
 
 
 # Angular Grid Filtering
@@ -12,37 +15,45 @@ IgniteUI for [Angular Grid component](https://www.infragistics.com/products/igni
 
 ## Angular Grid Filtering Example
 
-The sample below demonstrates Grid's **Quick filtering** user experience. API [filter()](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filter) method is used to apply _contains_ condition on the _ProductName column_ through external _igxInputGroup component_.  
+The sample below demonstrates Grid's **Quick filtering** user experience. API [filter()]({environment:angularApiUrl}/classes/igxgridcomponent.html#filter) method is used to apply _contains_ condition on the _ProductName column_ through external _igxInputGroup component_.  
 
 
-<iframe height="600px" src="https://www.infragistics.com/angular-demos/grid/grid-filtering-sample/" title="Angular Grid Filtering Example" loading="lazy"></iframe>
+<code-view style="height:600px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-filtering-sample/" alt="Angular Grid Filtering Example">
+</code-view>
+
+
+
 
 
 <div class="divider--half"></div>
 
 ## Setup
 
-In order to specify if filtering is enabled and which filtering mode should be used, the Grid exposes the following boolean properties - [`allowFiltering`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#allowFiltering), [`allowAdvancedFiltering`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#allowAdvancedFiltering), [`filterMode`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filterMode) and [`filterable`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#filterable).
+In order to specify if filtering is enabled and which filtering mode should be used, the Grid exposes the following boolean properties - [`allowFiltering`]({environment:angularApiUrl}/classes/igxgridcomponent.html#allowFiltering), [`allowAdvancedFiltering`]({environment:angularApiUrl}/classes/igxgridcomponent.html#allowAdvancedFiltering), [`filterMode`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filterMode) and [`filterable`]({environment:angularApiUrl}/classes/igxcolumncomponent.html#filterable).
 
-Property **[allowFiltering](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#allowfiltering)** enables you to specify the following options:
+Property **[allowFiltering]({environment:angularApiUrl}/classes/igxgridcomponent.html#allowfiltering)** enables you to specify the following options:
 
 - **false** - the filtering for the corresponding grid will be disabled; /default value/
 - **true** - the filtering for the corresponding grid will be enabled;
 
-Property **[allowAdvancedFiltering](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#allowAdvancedFiltering)** enables you to specify the following options:
+Property **[allowAdvancedFiltering]({environment:angularApiUrl}/classes/igxgridcomponent.html#allowAdvancedFiltering)** enables you to specify the following options:
 
 - **false** - the advanced filtering for the corresponding grid will be disabled; /default value/
 - **true** - the advanced filtering for the corresponding grid will be enabled;
 
-Property **[filterMode](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filterMode)** enables you to specify the following options:
+Property **[filterMode]({environment:angularApiUrl}/classes/igxgridcomponent.html#filterMode)** enables you to specify the following options:
 
 - **quickFilter** - a simplistic filtering UI; /default value/
 - **excelStyleFilter** - an Excel-like filtering UI;
 
-Property **[filterable](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#filterable)** enables you to specify the following options:
+Property **[filterable]({environment:angularApiUrl}/classes/igxcolumncomponent.html#filterable)** enables you to specify the following options:
 
 - **true** - the filtering for the corresponding column will be enabled; /default value/
 - **false** - the filtering for the corresponding column will be disabled;
+
+
 
 
 ```html
@@ -53,7 +64,8 @@ Property **[filterable](https://www.infragistics.com/products/ignite-ui-angular/
 ```
 
 
-To enable the [Advanced filtering](advanced-filtering.md) however, you need to set the [`allowAdvancedFiltering`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#allowAdvancedFiltering) input properties to `true`.
+
+To enable the [Advanced filtering](advanced-filtering.md) however, you need to set the [`allowAdvancedFiltering`]({environment:angularApiUrl}/classes/igxgridcomponent.html#allowAdvancedFiltering) input properties to `true`.
 
 ```html
 <igx-grid [data]="data" [autoGenerate]="true" [allowAdvancedFiltering]="true">
@@ -71,9 +83,10 @@ While some filtering conditions have been applied to a column, and the filter ro
 
 ## Usage
 
-There's a default filtering strategy provided out of the box, as well as all the standard filtering conditions, which the developer can replace with their own implementation. In addition, we've provided a way to easily plug in your own custom filtering conditions. The Grid currently provides not only a simplistic filtering UI, but also more complex filtering options. Depending on the set [`dataType`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#dataType) of the column, the correct set of [**filtering operations**](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ifilteringoperation.html) is loaded inside the filter UI dropdown. Additionally, you can set the [`ignoreCase`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ifilteringexpression.html) and the initial [`condition`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ifilteringexpression.html#condition) properties.
+There's a default filtering strategy provided out of the box, as well as all the standard filtering conditions, which the developer can replace with their own implementation. In addition, we've provided a way to easily plug in your own custom filtering conditions. The Grid currently provides not only a simplistic filtering UI, but also more complex filtering options. Depending on the set [`dataType`]({environment:angularApiUrl}/classes/igxcolumncomponent.html#dataType) of the column, the correct set of [**filtering operations**]({environment:angularApiUrl}/interfaces/ifilteringoperation.html) is loaded inside the filter UI dropdown. Additionally, you can set the [`ignoreCase`]({environment:angularApiUrl}/interfaces/ifilteringexpression.html) and the initial [`condition`]({environment:angularApiUrl}/interfaces/ifilteringexpression.html#condition) properties.
 
-Filtering feature is enabled for the Grid component by setting the [`allowFiltering`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#allowFiltering) input to `true`. The default [`filterMode`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filterMode) is `quickFilter` and it **cannot** be changed run time. To disable this feature for a certain column – set the [`filterable`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#filterable) input to `false`.
+Filtering feature is enabled for the Grid component by setting the [`allowFiltering`]({environment:angularApiUrl}/classes/igxgridcomponent.html#allowFiltering) input to `true`. The default [`filterMode`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filterMode) is `quickFilter` and it **cannot** be changed run time. To disable this feature for a certain column – set the [`filterable`]({environment:angularApiUrl}/classes/igxcolumncomponent.html#filterable) input to `false`.
+
 
 
 ```html
@@ -85,20 +98,25 @@ Filtering feature is enabled for the Grid component by setting the [`allowFilter
 ```
 
 
+
+
+
 > [!NOTE]
 > If values of type `string` are used by a column of dataType `Date`, the Grid won't parse them to `Date` objects and using filtering conditions won't be possible. If you want to use `string` objects, additional logic should be implemented on the application level, in order to parse the values to `Date` objects.
 
-You can filter any column or a combination of columns through the Grid API. The Grid exposes several methods for this task - [`filter`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filter), [`filterGlobal`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filterglobal) and [`clearFilter`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#clearFilter).
+You can filter any column or a combination of columns through the Grid API. The Grid exposes several methods for this task - [`filter`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filter), [`filterGlobal`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filterglobal) and [`clearFilter`]({environment:angularApiUrl}/classes/igxgridcomponent.html#clearFilter).
 
-- [`filter`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filter) - filter a single column or a combination of columns.
+- [`filter`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filter) - filter a single column or a combination of columns.
 
 There are five filtering operand classes exposed:
 
-- [`IgxFilteringOperand`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxfilteringoperand.html): this is a base filtering operand, which can be inherited when defining custom filtering conditions.
-- [`IgxBooleanFilteringOperand`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxbooleanfilteringoperand.html) defines all default filtering conditions for `boolean` type.
-- [`IgxNumberFilteringOperand`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxnumberfilteringoperand.html) defines all default filtering conditions for `numeric` type.
-- [`IgxStringFilteringOperand`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxstringfilteringoperand.html) defines all default filtering conditions for `string` type.
-- [`IgxDateFilteringOperand`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxdatefilteringoperand.html) defines all default filtering conditions for `Date` type.
+- [`IgxFilteringOperand`]({environment:angularApiUrl}/classes/igxfilteringoperand.html): this is a base filtering operand, which can be inherited when defining custom filtering conditions.
+- [`IgxBooleanFilteringOperand`]({environment:angularApiUrl}/classes/igxbooleanfilteringoperand.html) defines all default filtering conditions for `boolean` type.
+- [`IgxNumberFilteringOperand`]({environment:angularApiUrl}/classes/igxnumberfilteringoperand.html) defines all default filtering conditions for `numeric` type.
+- [`IgxStringFilteringOperand`]({environment:angularApiUrl}/classes/igxstringfilteringoperand.html) defines all default filtering conditions for `string` type.
+- [`IgxDateFilteringOperand`]({environment:angularApiUrl}/classes/igxdatefilteringoperand.html) defines all default filtering conditions for `Date` type.
+
+
 
 
 ```typescript
@@ -109,10 +127,13 @@ this.grid.filter('ProductName', 'myproduct', IgxStringFilteringOperand.instance(
 ```
 
 
+
 The only required parameters are the column field key and the filtering term. Both the condition and the case sensitivity will be inferred from the column properties if not provided. In the case of multiple filtering, the method accepts an array of filtering expressions.
 
 > [!NOTE]
 > The filtering operation **DOES NOT** change the underlying data source of the Grid.
+
+
 
 
 ```typescript
@@ -143,7 +164,8 @@ this.grid.filteringExpressionsTree = gridFilteringExpressionsTree;
 ```
 
 
-- [`filterGlobal`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filterGlobal) - clears all existing filters and applies the new filtering condition to all Grid's columns.
+
+- [`filterGlobal`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filterGlobal) - clears all existing filters and applies the new filtering condition to all Grid's columns.
 
 ```typescript
 // Filter all cells for a value which contains `myproduct`
@@ -151,7 +173,9 @@ this.grid.filteringLogic = FilteringLogic.Or;
 this.grid.filterGlobal('myproduct', IgxStringFilteringOperand.instance().condition('contains'), false);
 ```
 
-- [`clearFilter`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#clearFilter) - removes any applied filtering from the target column. If called with no arguments it will clear the filtering of all columns.
+- [`clearFilter`]({environment:angularApiUrl}/classes/igxgridcomponent.html#clearFilter) - removes any applied filtering from the target column. If called with no arguments it will clear the filtering of all columns.
+
+
 
 
 ```typescript
@@ -163,9 +187,12 @@ this.grid.clearFilter();
 ```
 
 
+
 ## Initial filtered state
 
-To set the initial filtering state of the Grid, set the [`Grid`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html) [`filteringExpressionsTree`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filteringExpressionsTree) property to an array of [`IFilteringExpressionsTree`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ifilteringexpressionstree.html) for each column to be filtered.
+To set the initial filtering state of the Grid, set the [`IgxGridComponent`]({environment:angularApiUrl}/classes/igxgridcomponent.html) [`filteringExpressionsTree`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filteringExpressionsTree) property to an array of [`IFilteringExpressionsTree`]({environment:angularApiUrl}/interfaces/ifilteringexpressionstree.html) for each column to be filtered.
+
+
 
 
 ```typescript
@@ -189,9 +216,10 @@ public ngAfterViewInit() {
 ```
 
 
+
 ### Filtering logic
 
-The [`filteringLogic`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filteringlogic) property of the Grid controls how filtering multiple columns will resolve in the Grid. You can change it at any time through the Grid API, or through the Grid input property.
+The [`filteringLogic`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filteringlogic) property of the Grid controls how filtering multiple columns will resolve in the Grid. You can change it at any time through the Grid API, or through the Grid input property.
 
 ```typescript
 import { FilteringLogic } from 'igniteui-angular/grids/core';
@@ -201,11 +229,12 @@ import { FilteringLogic } from 'igniteui-angular/grids/core';
 this.grid.filteringLogic = FilteringLogic.OR;
 ```
 
-The default value of [`AND`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/enums/filteringlogic.html#and) returns only the rows that match all the currently applied filtering expressions. Following the example above, a row will be returned when both the `ProductName` cell value contains `myproduct` and the `Price` cell value is greater than 55.
+The default value of [`AND`]({environment:angularApiUrl}/enums/filteringlogic.html#and) returns only the rows that match all the currently applied filtering expressions. Following the example above, a row will be returned when both the `ProductName` cell value contains `myproduct` and the `Price` cell value is greater than 55.
 
-When set to [`OR`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/enums/filteringlogic.html#or), a row will be returned when either the `ProductName` cell value contains `myproduct` or the `Price` cell value is greater than 55.
+When set to [`OR`]({environment:angularApiUrl}/enums/filteringlogic.html#or), a row will be returned when either the `ProductName` cell value contains `myproduct` or the `Price` cell value is greater than 55.
 
 <div class="divider--half"></div>
+
 
 
 ## Remote Filtering
@@ -214,14 +243,17 @@ The Grid supports remote filtering, which is demonstrated in the [`Grid Remote D
 
 <div class="divider--half"></div>
 
+
 ## Custom Filtering Operands
 
-You can customize the filtering menu by adding, removing or modifying the filtering operands. By default, the filtering menu contains certain operands based on the column’s data type ([`IgxBooleanFilteringOperand`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxbooleanfilteringoperand.html), [`IgxDateFilteringOperand`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxdatefilteringoperand.html), [`IgxNumberFilteringOperand`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxnumberfilteringoperand.html) and [`IgxStringFilteringOperand`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxstringfilteringoperand.html)). You can extend these classes or their base class [`IgxFilteringOperand`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxfilteringoperand.html) to change the filtering menu items’ behavior.
+You can customize the filtering menu by adding, removing or modifying the filtering operands. By default, the filtering menu contains certain operands based on the column’s data type ([`IgxBooleanFilteringOperand`]({environment:angularApiUrl}/classes/igxbooleanfilteringoperand.html), [`IgxDateFilteringOperand`]({environment:angularApiUrl}/classes/igxdatefilteringoperand.html), [`IgxNumberFilteringOperand`]({environment:angularApiUrl}/classes/igxnumberfilteringoperand.html) and [`IgxStringFilteringOperand`]({environment:angularApiUrl}/classes/igxstringfilteringoperand.html)). You can extend these classes or their base class [`IgxFilteringOperand`]({environment:angularApiUrl}/classes/igxfilteringoperand.html) to change the filtering menu items’ behavior.
 
 
 In the sample below, inspect the "Product Name" and "Discontinued" columns filters menus. For the "Discontinued" column filter, we have limited the number of operands to All, True and False. For the "Product Name" column filter – we have modified the Contains and Does Not Contain operands logic to perform case sensitive search and added also Empty and Not Empty operands.
 
-To do that, extend the [`IgxStringFilteringOperand`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxstringfilteringoperand.html) and [`IgxBooleanFilteringOperand`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxbooleanfilteringoperand.html), modify the operations and their logic, and set the column [`filters`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#filters) input to the new operands.
+
+
+To do that, extend the [`IgxStringFilteringOperand`]({environment:angularApiUrl}/classes/igxstringfilteringoperand.html) and [`IgxBooleanFilteringOperand`]({environment:angularApiUrl}/classes/igxbooleanfilteringoperand.html), modify the operations and their logic, and set the column [`filters`]({environment:angularApiUrl}/classes/igxcolumncomponent.html#filters) input to the new operands.
 
 ```typescript
 // grid-custom-filtering.component.ts
@@ -286,6 +318,7 @@ export class BooleanFilteringOperand extends IgxBooleanFilteringOperand {
 ```
 
 
+
 ```html
 <!-- grid-custom-filtering.component.html -->
 
@@ -301,7 +334,17 @@ export class BooleanFilteringOperand extends IgxBooleanFilteringOperand {
 ```
 
 
-<iframe height="600px" src="https://www.infragistics.com/angular-demos/grid/grid-filter-conditions/" title="Demo" loading="lazy"></iframe>
+
+
+
+
+<code-view style="height:600px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-filter-conditions/" >
+</code-view>
+
+
+
 
 
 ## Re-templating filter cell
@@ -309,7 +352,18 @@ export class BooleanFilteringOperand extends IgxBooleanFilteringOperand {
 You can add a template marked with `igxFilterCellTemplate` in order to retemplate the filter cell. In the sample below, an input is added for the string columns and IgxDatePicker for the date column. When the user types or selects a value, a filter with contains operator for string columns and equals operator for date columns, is applied using grid's public API.
 
 
-<iframe height="500px" src="https://www.infragistics.com/angular-demos/grid/grid-filtering-template-sample/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:500px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-filtering-template-sample/" >
+</code-view>
+
+
+
+
+
+
+
 
 
 ## Styling
@@ -323,7 +377,7 @@ To get started with styling the filtering row, we need to import the `index` fil
 // @import '~igniteui-angular/lib/core/styles/themes/index';
 ```
 
-Following the simplest approach, we create a new theme that extends the [`grid-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-grid-theme) and accepts the `$filtering-row-text-color`, `$filtering-row-background`, `$filtering-header-text-color` and the `$filtering-header-background` parameters.
+Following the simplest approach, we create a new theme that extends the [`grid-theme`]({environment:sassApiUrl}/themes#function-grid-theme) and accepts the `$filtering-row-text-color`, `$filtering-row-background`, `$filtering-header-text-color` and the `$filtering-header-background` parameters.
 
 ```scss
 $custom-grid: grid-theme(
@@ -334,7 +388,7 @@ $custom-grid: grid-theme(
 );
 ```
 
-As seen, the `grid-theme` only controls colors for the filtering row and the respective column header that is being filtered. We obviously have a lot more components inside the filtering row, such as an input group, chips, buttons and others. In order to style them, we need to create a separate theme for each one, so let's create a new [`input-group-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#input-group-theme) and a new [`flat-button-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#flat-button-theme):
+As seen, the `grid-theme` only controls colors for the filtering row and the respective column header that is being filtered. We obviously have a lot more components inside the filtering row, such as an input group, chips, buttons and others. In order to style them, we need to create a separate theme for each one, so let's create a new [`input-group-theme`]({environment:sassApiUrl}/themes#input-group-theme) and a new [`button-theme`]({environment:sassApiUrl}/themes#button-theme):
 
 ```scss
 $dark-input-group: input-group-theme(
@@ -344,49 +398,47 @@ $dark-input-group: input-group-theme(
   $filled-text-color: #292826
 );
 
-$dark-button: flat-button-theme(
-  $background: #ffcd0f,
-  $foreground: #292826,
-  $hover-background: #292826,
-  $hover-foreground: #ffcd0f
+$dark-button: button-theme(
+  $flat-background: #ffcd0f,
+  $flat-text-color: #292826,
+  $flat-hover-background: #292826,
+  $flat-hover-text-color: #ffcd0f
 );
 ```
 
 >[!NOTE]
->Instead of hardcoding the color values like we just did, we can achieve greater flexibility in terms of colors by using the [`palette`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/palettes#function-palette) and [`color`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/palettes#function-color) functions. Please refer to [`Palettes`](../themes/sass/palettes.md) topic for detailed guidance on how to use them.
+>Instead of hardcoding the color values like we just did, we can achieve greater flexibility in terms of colors by using the [`palette`]({environment:sassApiUrl}/palettes#function-palette) and [`color`]({environment:sassApiUrl}/palettes#function-color) functions. Please refer to [`Palettes`](../themes/sass/palettes.md) topic for detailed guidance on how to use them.
 
-In this example we only changed some of the parameters for the input group and the button, but the [`input-group-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-input-group-theme) and the [`flat-button-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-flat-button-theme) provide way more parameters to control their respective styling.
+In this example we only changed some of the parameters for the input group and the button, but the [`input-group-theme`]({environment:sassApiUrl}/themes#function-input-group-theme) and the [`button-theme`]({environment:sassApiUrl}/themes#function-button-theme) provide way more parameters to control their respective styling.
 
 The last step is to **include** the component mixins, each with its respective theme. We will also set the color property for the input's placeholder.
 
 ```scss
-:host {
-@include tokens($custom-grid);
+@include css-vars($custom-grid);
 
-    .igx-grid__filtering-row {
-        @include tokens($dark-button);
-        @include tokens($dark-input-group);  
+.igx-grid__filtering-row {
+  @include css-vars($dark-button);
+  @include css-vars($dark-input-group);  
 
-        .igx-input-group__input::placeholder {
-            color: #ffcd0f;
-        }
-    }
+  .igx-input-group__input::placeholder {
+    color: #ffcd0f;
+  }
 }
 ```
 
 >[!NOTE]
->We include the created **flat-button-theme** and **input-group-theme** within `.igx-grid__filtering-row`, so that only the filtering row buttons and its input group would be styled. Otherwise other buttons and input groups in the grid would be affected too.
+>We include the created **button-theme** and **input-group-theme** within `.igx-grid__filtering-row`, so that only the filtering row buttons and its input group would be styled. Otherwise other buttons and input groups in the grid would be affected too.
 >[!NOTE]
 >If the component is using an [`Emulated`](../themes/sass/component-themes.md#view-encapsulation) ViewEncapsulation, it is necessary to `penetrate` this encapsulation using `::ng-deep`:
 
 ```scss
 :host {
   ::ng-deep {
-    @include tokens($custom-grid);
+    @include css-vars($custom-grid);
 
     .igx-grid__filtering-row {
-      @include tokens($dark-button);
-      @include tokens($dark-input-group)
+      @include css-vars($dark-button);
+      @include css-vars($dark-input-group)
 
       .igx-input-group__input::placeholder {
         color: #ffcd0f;
@@ -399,7 +451,15 @@ The last step is to **include** the component mixins, each with its respective t
 ### Demo
 
 
-<iframe height="500px" src="https://www.infragistics.com/angular-demos/grid/grid-filtering-style/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:500px"
+           no-theming
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-filtering-style/" >
+</code-view>
+
+
+
 
 >[!NOTE]
 >The sample will not be affected by the selected global theme from `Change Theme`.
@@ -410,33 +470,35 @@ The last step is to **include** the component mixins, each with its respective t
 > Some browsers such as Firefox fail to parse regional specific decimal separators by considering them grouping separators, thus resulting in them being invalid. When inputting such values for a numeric column filter value, only the valid part of the number will be applied to the filtering expression. For further information, refer to the Firefox [issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1199665).
 
 
+
 ### Breaking Changes in 6.1.0
 
-- IgxGrid `filteringExpressions` property is removed. Use [`filteringExpressionsTree`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filteringexpressionstree) instead.
-- `filter_multiple` method is removed. Use [`filter`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filter) method and [`filteringExpressionsTree`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filteringExpressionsTree) property instead.
-- The [`filter`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filter) method has new signature. It now accepts the following parameters:
+- IgxGrid `filteringExpressions` property is removed. Use [`filteringExpressionsTree`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filteringexpressionstree) instead.
+- `filter_multiple` method is removed. Use [`filter`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filter) method and [`filteringExpressionsTree`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filteringExpressionsTree) property instead.
+- The [`filter`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filter) method has new signature. It now accepts the following parameters:
   - `name` - the name of the column to be filtered.
   - `value` - the value to be used for filtering.
-  - `conditionOrExpressionTree` (optional) - this parameter accepts object of type [`IFilteringOperation`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ifilteringoperation.html) or [`IFilteringExpressionsTree`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ifilteringexpressionstree.html). If only simple filtering is needed, a filtering operation could be passed as an argument. In case of advanced filtering, an expressions tree containing complex filtering logic could be passed as an argument.
+  - `conditionOrExpressionTree` (optional) - this parameter accepts object of type [`IFilteringOperation`]({environment:angularApiUrl}/interfaces/ifilteringoperation.html) or [`IFilteringExpressionsTree`]({environment:angularApiUrl}/interfaces/ifilteringexpressionstree.html). If only simple filtering is needed, a filtering operation could be passed as an argument. In case of advanced filtering, an expressions tree containing complex filtering logic could be passed as an argument.
   - `ignoreCase` (optional) - whether the filtering is case sensitive or not.
-- [`filteringDone`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filteringDone) event now have only one parameter of type [`IFilteringExpressionsTree`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ifilteringexpressionstree.html) which contains the filtering state of the filtered column.
-- filtering operands: [`IFilteringExpression`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ifilteringexpression.html) condition property is no longer a direct reference to a filtering condition method, instead it's a reference to an [`IFilteringOperation`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ifilteringoperation.html).
-- [`IgxColumnComponent`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html) now exposes a [`filters`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#filters) property, which takes an [`IgxFilteringOperand`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxfilteringoperand.html) class reference.
-- Custom filters can be provided to the Grid columns by populating the [`operations`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxfilteringoperand.html#operations) property of the [`IgxFilteringOperand`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxfilteringoperand.html) with operations of [`IFilteringOperation`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ifilteringoperation.html) type.
+- [`filteringDone`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filteringDone) event now have only one parameter of type [`IFilteringExpressionsTree`]({environment:angularApiUrl}/interfaces/ifilteringexpressionstree.html) which contains the filtering state of the filtered column.
+- filtering operands: [`IFilteringExpression`]({environment:angularApiUrl}/interfaces/ifilteringexpression.html) condition property is no longer a direct reference to a filtering condition method, instead it's a reference to an [`IFilteringOperation`]({environment:angularApiUrl}/interfaces/ifilteringoperation.html).
+- [`IgxColumnComponent`]({environment:angularApiUrl}/classes/igxcolumncomponent.html) now exposes a [`filters`]({environment:angularApiUrl}/classes/igxcolumncomponent.html#filters) property, which takes an [`IgxFilteringOperand`]({environment:angularApiUrl}/classes/igxfilteringoperand.html) class reference.
+- Custom filters can be provided to the Grid columns by populating the [`operations`]({environment:angularApiUrl}/classes/igxfilteringoperand.html#operations) property of the [`IgxFilteringOperand`]({environment:angularApiUrl}/classes/igxfilteringoperand.html) with operations of [`IFilteringOperation`]({environment:angularApiUrl}/interfaces/ifilteringoperation.html) type.
+
 
 ## API References
 
 <div class="divider--half"></div>
 
-- [IgxColumnComponent](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html)
-- [Grid API](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html)
-- [Grid Styles](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-grid-theme)
+- [IgxColumnComponent]({environment:angularApiUrl}/classes/igxcolumncomponent.html)
+- [IgxGridComponent API]({environment:angularApiUrl}/classes/igxgridcomponent.html)
+- [IgxGridComponent Styles]({environment:sassApiUrl}/themes#function-grid-theme)
 
 ## Additional Resources
 
 <div class="divider--half"></div>
 
-- [Grid overview](grid/grid.md)
+- [Grid overview](grid.md)
 - [Virtualization and Performance](virtualization.md)
 - [Paging](paging.md)
 - [Sorting](sorting.md)

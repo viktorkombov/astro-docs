@@ -1,39 +1,51 @@
 ---
 title: Angular Grid Virtualization and Performance - Ignite UI for Angular
-description: >-
-  The Ignite UI for Angular Virtualization directive is the core mechanic behind the speed & performance of the grid
-  when handling large data sets. Try for free!
+_description: The Ignite UI for Angular Virtualization directive is the core mechanic behind the speed & performance of the grid when handling large data sets. Try for free!
+_keywords: angular data grid, grid performance, data table virtualization, ignite ui for angular
+_license: commercial
 ---
+
+
+
+
 
 
 # Angular Grid Virtualization and Performance
 
-In Ignite UI for Angular, the [IgxGrid](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html) control now utilizes the [`igxForOf`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxforofdirective.html) directive and virtualizes its content both vertically and horizontally.
+In Ignite UI for Angular, the [IgxGrid]({environment:angularApiUrl}/classes/igxgridcomponent.html) control now utilizes the [`igxForOf`]({environment:angularApiUrl}/classes/igxforofdirective.html) directive and virtualizes its content both vertically and horizontally.
+
 
 
 ## Angular Grid Virtualization and Performance Example
 
 
-<iframe height="550px" src="https://www.infragistics.com/angular-demos/grid/grid-sample-2/" title="Angular Grid Virtualization and Performance Example" loading="lazy"></iframe>
+<code-view style="height:550px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-sample-2/" alt="Angular Grid Virtualization and Performance Example">
+</code-view>
+
+
 
 
 ## Enabling Virtualization
 
-By utilizing the [`igxForOf`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxforofdirective.html) directive the IgxGrid now optimizes DOM rendering and memory consumption by rendering only what is currently visible in the view port and swapping the displayed data while the user scrolls the data horizontally/vertically. [IgxGrid](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html)'s [`width`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#width) and [`height`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#height) defaults to `100%` which will enable virtualization if the content displayed cannot fit inside the available space and scrollbars are required either vertically or horizontally. However, it is also possible to explicitly set the Grid's [`width`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#width) and/or [`height`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#height) to `null` which means that the related dimension will be determined by the total size of the items inside. No scrollbar will then be shown and all items will be rendered along the respective dimension (columns if [`width`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#width) is `null` and rows if [`height`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#height) is `null`).
+By utilizing the [`igxForOf`]({environment:angularApiUrl}/classes/igxforofdirective.html) directive the IgxGrid now optimizes DOM rendering and memory consumption by rendering only what is currently visible in the view port and swapping the displayed data while the user scrolls the data horizontally/vertically. [IgxGrid]({environment:angularApiUrl}/classes/igxgridcomponent.html)'s [`width`]({environment:angularApiUrl}/classes/igxgridcomponent.html#width) and [`height`]({environment:angularApiUrl}/classes/igxgridcomponent.html#height) defaults to `100%` which will enable virtualization if the content displayed cannot fit inside the available space and scrollbars are required either vertically or horizontally. However, it is also possible to explicitly set the Grid's [`width`]({environment:angularApiUrl}/classes/igxgridcomponent.html#width) and/or [`height`]({environment:angularApiUrl}/classes/igxgridcomponent.html#height) to `null` which means that the related dimension will be determined by the total size of the items inside. No scrollbar will then be shown and all items will be rendered along the respective dimension (columns if [`width`]({environment:angularApiUrl}/classes/igxgridcomponent.html#width) is `null` and rows if [`height`]({environment:angularApiUrl}/classes/igxgridcomponent.html#height) is `null`).
 
 The size of the data chunks is determined by:
 
-- The row height for the vertical (row) virtualization. This is determined by the [`rowHeight`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#rowheight) option and is 50(px) by default.
-- The individual column widths in pixels for the horizontal (column) virtualization. They can be determined by either setting explicit width for each column component or setting the Grid's [`columnWidth`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#columnWidth) option, which will be applied to all columns that don't have explicit width set.
+- The row height for the vertical (row) virtualization. This is determined by the [`rowHeight`]({environment:angularApiUrl}/classes/igxgridcomponent.html#rowheight) option and is 50(px) by default.
+- The individual column widths in pixels for the horizontal (column) virtualization. They can be determined by either setting explicit width for each column component or setting the Grid's [`columnWidth`]({environment:angularApiUrl}/classes/igxgridcomponent.html#columnWidth) option, which will be applied to all columns that don't have explicit width set.
 
 In most cases, letting the grid apply its default behavior by leaving dimensions unset will produce the desired layout. For column widths it is determined by the column count, the columns with set width, and the calculated width of the Grid's container. The grid will try to fit all columns inside the available space as long as the width it attempts to assign is not under 136(px). In such cases, columns with unassigned width will receive the minimum width of 136(px) and a horizontal scrollbar will be shown. The grid will be horizontally virtualized.
 
 Explicitly setting column widths in percentages (%) will, in most cases, create a grid that is not virtualized horizontally as it will not have a horizontal scrollbar.
 
 
+
 ## Remote Virtualization
 
 The Grid supports remote virtualization, which is demonstrated in the [`Grid Remote Data Operations`](remote-data-operations.md) topic.
+
 
 ## Virtualization Limitations
 
@@ -49,17 +61,17 @@ Without information about the sizes of the container and the items before render
 
 ## API References
 
-- [Grid](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html)
-- [Grid Styles](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-grid-theme)
-- [IgxColumnComponent](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html)
-- [IgxForOfDirective](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxforofdirective.html)
-- [IForOfState](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/iforofstate.html)
+- [IgxGridComponent]({environment:angularApiUrl}/classes/igxgridcomponent.html)
+- [IgxGridComponent Styles]({environment:sassApiUrl}/themes#function-grid-theme)
+- [IgxColumnComponent]({environment:angularApiUrl}/classes/igxcolumncomponent.html)
+- [IgxForOfDirective]({environment:angularApiUrl}/classes/igxforofdirective.html)
+- [IForOfState]({environment:angularApiUrl}/interfaces/iforofstate.html)
 
 ## Additional Resources
 
 <div class="divider--half"></div>
 
-- [Grid overview](grid/grid.md)
+- [Grid overview](grid.md)
 - [Paging](paging.md)
 - [Filtering](filtering.md)
 - [Sorting](sorting.md)

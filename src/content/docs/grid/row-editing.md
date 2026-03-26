@@ -1,9 +1,11 @@
 ---
 title: Editing Rows in Angular Data Grid - Ignite UI for Angular
-description: >-
-  Want to enable row editing in Angular Data Grid? Need a powerful API for CRUD operations? Try our Ignite UI for
-  Angular Data Grid rows editing component!
+_description: Want to enable row editing in Angular Data Grid? Need a powerful API for CRUD operations? Try our Ignite UI for Angular Data Grid rows editing component!
+_keywords: row editing, igniteui for angular, infragistics
+_license: commercial
 ---
+
+
 
 
 # Angular Grid Row Editing
@@ -15,9 +17,16 @@ The Grid provides a convenient way to perform data manipulations through inline 
 The following sample demonstrates how to enable row editing in the Grid. Changing a cell value and then clicking or navigating to another cell on the same row won't  update the row value until confirmed by using the **Done** button, or discarded by using **Cancel** button.
 
 
-<iframe height="550px" src="https://www.infragistics.com/angular-demos/grid/grid-row-editing/" title="Angular Grid Row Editing Example" loading="lazy"></iframe>
+
+<code-view style="height:550px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-row-editing/" alt="Angular Grid Row Editing Example">
+</code-view>
 
 <div class="divider--half"></div>
+
+
+
 
 > [!NOTE]
 > When a row is in edit mode, then clicking on a cell on another row will act like the Done button is pressed - submit all the changes of the previous row. If the new cell that gets focus is editable, then the new row also enters edit mode, while if the cell is not editable, then only the previous row exits edit mode.
@@ -40,7 +49,7 @@ import { IgxGridModule } from 'igniteui-angular';
 export class AppModule {}
 ```
 
-Then define a Grid with bound data source and [`rowEditable`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#rowEditable) set to true:
+Then define a Grid with bound data source and [`rowEditable`]({environment:angularApiUrl}/classes/igxgridcomponent.html#rowEditable) set to true:
 
 
 ```html
@@ -59,10 +68,14 @@ Then define a Grid with bound data source and [`rowEditable`](https://www.infrag
 ```
 
 
+
+
+
 > [!NOTE]
 > Setting primary key is mandatory for row editing operations.
 > [!NOTE]
-> It's not needed to enable editing for individual columns. Using the [`rowEditable`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#rowEditable) property in the Grid, will mean that all rows, with defined `field` property, excluding primary one, will be editable. If you want to disable editing for specific column, then you set the [`editable`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#editable) column's input to `false`.
+> It's not needed to enable editing for individual columns. Using the [`rowEditable`]({environment:angularApiUrl}/classes/igxgridcomponent.html#rowEditable) property in the Grid, will mean that all rows, with defined `field` property, excluding primary one, will be editable. If you want to disable editing for specific column, then you set the [`editable`]({environment:angularApiUrl}/classes/igxcolumncomponent.html#editable) column's input to `false`.
+
 
 
 ```typescript
@@ -88,8 +101,12 @@ export class GridRowEditSampleComponent {
 ```
 
 
+
+
+
+
 > [!NOTE]
-> The Grid uses internally a provider [`IgxBaseTransactionService`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxbasetransactionservice.html) that holds pending cell changes, until row state submitted or cancelled.
+> The Grid uses internally a provider [`IgxBaseTransactionService`]({environment:angularApiUrl}/classes/igxbasetransactionservice.html) that holds pending cell changes, until row state submitted or cancelled.
 
 ## Positioning
 
@@ -134,7 +151,9 @@ export class GridRowEditSampleComponent {
 - Summaries will be updated after row edit is finished. Same is valid for the other features like sorting, filtering, etc.
 
 
+
 - Expanding and collapsing grouped rows will not terminate editing for the current row.
+
 
 ## Customizing Row Editing Overlay
 
@@ -187,7 +206,7 @@ Once we've imported the themes file, we can create custom themes.
 
 #### Define the theme
 
-We can now define a custom [`banner theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-banner-theme) that will affect our Row Editing background and make use of one of the predefined palettes namely `$purple-palette` :
+We can now define a custom [`banner theme`]({environment:sassApiUrl}/themes#function-banner-theme) that will affect our Row Editing background and make use of one of the predefined palettes namely `$purple-palette` :
 
 ```scss
 $banner-theme: banner-theme(
@@ -196,16 +215,14 @@ $banner-theme: banner-theme(
 );
 ```
 
-Here we are using `my-banner-palette` in conjunction with [`igx-color`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/palettes#function-color) (exposed by the theme library) for generating our colors.
+Here we are using `my-banner-palette` in conjunction with [`igx-color`]({environment:sassApiUrl}/palettes#function-color) (exposed by the theme library) for generating our colors.
 
 ### Include the theme
 
-All we have to do now is apply the theme with a Sass `@include` statement. We pass our newly defined `$banner-theme` through the [`tokens mixin`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#mixin-tokens):
+All we have to do now is apply the theme with a Sass `@include` statement. We pass our newly defined `$banner-theme` through the [`css-vars mixin`]({environment:sassApiUrl}/themes#mixin-css-vars):
 
 ```scss
-:host {
-  @include tokens($banner-theme);
-}
+@include css-vars($banner-theme);
 ```
 
 ### Component styles
@@ -220,7 +237,7 @@ Since the Row Editing overlay makes use of a lot of other components' themes, st
 
 :host {
   ::ng-deep {
-    @include tokens($banner-theme);
+    @include css-vars($banner-theme);
   }
 }
 ```
@@ -247,19 +264,19 @@ To further customize our Row Editing overlay, we can pass a custom template so w
 </igx-grid>
 ```
 
-After we've defined our custom buttons, we can make use of the [`flat-icon-button-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-flat-icon-button-theme) to style them. You can learn more about `igx-icon-button` styling in the [Icon Button Styling documentation](../icon-button.md#icon-button-styling). We can create a custom theme for our `Done` and `Cancel`:
+After we've defined our custom buttons, we can make use of the [`button-theme`]({environment:sassApiUrl}/themes#function-button-theme) to style them. You can learn more about `igx-button` styling in the [Button Styling documentation](../button.md#styling). We can create a custom theme for our `Done` and `Cancel`:
 
 ```scss
 // custom.component.scss
 ...
 
-$button-theme: flat-icon-button-theme(
+$button-theme: button-theme(
   $palette: $purple-palette
 );
 
 ...
 .custom-buttons {
-  @include tokens($button-theme);
+  @include css-vars($button-theme);
 }
 ```
 
@@ -270,9 +287,19 @@ We scope our `@include` statement in `.custom-buttons` so that it is only applie
 After styling the banner and buttons, we also define a custom style for [the cell in edit mode](cell-editing.md#styling). The result of all the combined styles can be seen below:
 
 
-<iframe height="560px" src="https://www.infragistics.com/angular-demos/grid/grid-row-edit-style/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:560px"
+           no-theming
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-row-edit-style/" >
+</code-view>
 
 <div class="divider--half"></div>
+
+
+
+
+
 
 
 >[!NOTE]
@@ -288,23 +315,23 @@ After styling the banner and buttons, we also define a custom style for [the cel
 
 ## API References
 
-- [rowEditable](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#rowEditable)
-- [onRowEditEnter](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#onRowEditEnter)
-- [onRowEdit](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#onRowEdit)
-- [rowEditDone](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#rowEditDone)
-- [onRowEditCancel](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#onRowEditCancel)
-- [endEdit](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#endEdit)
-- [field](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#field)
-- [editable](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#editable)
-- [primaryKey](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#primaryKey)
-- [Grid](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html)
+- [rowEditable]({environment:angularApiUrl}/classes/igxgridcomponent.html#rowEditable)
+- [onRowEditEnter]({environment:angularApiUrl}/classes/igxgridcomponent.html#onRowEditEnter)
+- [onRowEdit]({environment:angularApiUrl}/classes/igxgridcomponent.html#onRowEdit)
+- [rowEditDone]({environment:angularApiUrl}/classes/igxgridcomponent.html#rowEditDone)
+- [onRowEditCancel]({environment:angularApiUrl}/classes/igxgridcomponent.html#onRowEditCancel)
+- [endEdit]({environment:angularApiUrl}/classes/igxgridcomponent.html#endEdit)
+- [field]({environment:angularApiUrl}/classes/igxcolumncomponent.html#field)
+- [editable]({environment:angularApiUrl}/classes/igxcolumncomponent.html#editable)
+- [primaryKey]({environment:angularApiUrl}/classes/igxgridcomponent.html#primaryKey)
+- [IgxGridComponent]({environment:angularApiUrl}/classes/igxgridcomponent.html)
 
 ## Additional Resources
 
 <div class="divider--half"></div>
 
 - [Build CRUD operations with igxGrid](../general/how-to/how-to-perform-crud.md)
-- [Grid Overview](grid/grid.md)
+- [Grid Overview](grid.md)
 - [Grid Editing](editing.md)
 - [Grid Transactions](batch-editing.md)
 

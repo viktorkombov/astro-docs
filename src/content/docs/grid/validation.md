@@ -1,8 +1,8 @@
 ---
 title: Editing and Validation in Angular Grid - Infragistics
-description: >-
-  Validate the input of the users in grid and notify them if it's valid or not while using Angular Grid. See demos &
-  examples!
+_description: Validate the input of the users in grid and notify them if it's valid or not while using Angular Grid. See demos & examples!
+_keywords: angular validation, ignite ui for angular, infragistics
+_license: commercial
 ---
 
 # Angular Grid Editing and Validation
@@ -31,18 +31,31 @@ To validate that a column input would be set and the value is going to be format
 
 The following sample demonstrates how to use the prebuilt `required`, `email` and `min` validator directives in a Grid.
 
-<iframe height="600px" src="https://www.infragistics.com/angular-demos/grid/grid-validator-service/" title="Angular Grid Validation Basic Example" loading="lazy"></iframe>
+<code-view style="height:600px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-validator-service/" alt="Angular Grid Validation Basic Example">
+</code-view>
 
 <div class="divider--half"></div>
+
+
+
 
 ### Configure via reactive forms
 
 We expose the `FormGroup` that will be used for validation when editing starts on a row/cell via a `formGroupCreated` event. You can modify it by adding your own validators for the related fields:
 
 
+
 ```html
 <igx-grid (formGroupCreated)='formCreateHandler($event)' ...>
 ```
+
+
+
+
+
+
 
 
 ```ts
@@ -59,18 +72,21 @@ We expose the `FormGroup` that will be used for validation when editing starts o
 ```
 
 
+
+
+
 You can decide to write your own validator function, or use one of the [built-in Angular validator functions](https://angular.io/guide/form-validation#built-in-validator-functions).
 
 
 ## Validation service API
 
-The grid exposes a validation service via the [`validation`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#validation) property.
+The grid exposes a validation service via the [`validation`]({environment:angularApiUrl}/classes/IgxGridComponent.html#validation) property.
 That service has the following public APIs:
 
-- [`valid`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridValidationService.html#valid) - returns if the grid validation state is valid.
-- [`getInvalid`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridValidationService.html#getInvalid) - returns records with invalid states.
-- [`clear`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridValidationService.html#clear) - clears state for record by id or clears all state if no id is provided.
-- [`markAsTouched`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridValidationService.html#markAsTouched) - marks the related record/field as touched.
+- [`valid`]({environment:angularApiUrl}/classes/IgxGridValidationService.html#valid) - returns if the grid validation state is valid.
+- [`getInvalid`]({environment:angularApiUrl}/classes/IgxGridValidationService.html#getInvalid) - returns records with invalid states.
+- [`clear`]({environment:angularApiUrl}/classes/IgxGridValidationService.html#clear) - clears state for record by id or clears all state if no id is provided.
+- [`markAsTouched`]({environment:angularApiUrl}/classes/IgxGridValidationService.html#markAsTouched) - marks the related record/field as touched.
 
 Invalid states will persist until the validation errors in them are fixed according to the validation rule or they are cleared.
 
@@ -78,9 +94,9 @@ Invalid states will persist until the validation errors in them are fixed accord
 
 Validation will be triggered in the following scenarios:
 
-- While editing via the cell editor based on the grid's [`validationTrigger`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#validationTrigger). Either on `change` while typing in the editor, or on `blur` when the editor loses focus or closes.
-- When updating cells/rows via the API - [`updateRow`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#updateRow), [`updateCell`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#updateCell) etc..
-- When using batch editing and the [`undo`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxTransactionService.html#undo)/[`redo`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxTransactionService.html#redo) API of the transaction service.
+- While editing via the cell editor based on the grid's [`validationTrigger`]({environment:angularApiUrl}/classes/IgxGridComponent.html#validationTrigger). Either on `change` while typing in the editor, or on `blur` when the editor loses focus or closes.
+- When updating cells/rows via the API - [`updateRow`]({environment:angularApiUrl}/classes/IgxGridComponent.html#updateRow), [`updateCell`]({environment:angularApiUrl}/classes/IgxGridComponent.html#updateCell) etc..
+- When using batch editing and the [`undo`]({environment:angularApiUrl}/classes/IgxTransactionService.html#undo)/[`redo`]({environment:angularApiUrl}/classes/IgxTransactionService.html#redo) API of the transaction service.
 
 > Note: Validation will not trigger for records that have not been edited via user input or via the editing API. Visual indicators on the cell will only shown if the related input is considered touched - either via user interaction or via the `markAsTouched` API of the validation service.
 
@@ -132,13 +148,18 @@ This is useful in scenarios where you want to add your own custom error message 
 ### Prevent exiting edit mode on invalid state
 
 In some cases you may want to disallow submitting an invalid value in the data.
-In that scenarios you can use the [`cellEdit`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#cellEdit) or [`rowEdit`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#rowEdit) events and cancel the event in case the new value is invalid.
-Both events' arguments have a [`valid`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/IGridEditEventArgs.html#valid) property and can be canceled accordingly. How it is used can be seen in the [Cross-field Validation example](#cross-field-example)
+In that scenarios you can use the [`cellEdit`]({environment:angularApiUrl}/classes/IgxGridComponent.html#cellEdit) or [`rowEdit`]({environment:angularApiUrl}/classes/IgxGridComponent.html#rowEdit) events and cancel the event in case the new value is invalid.
+Both events' arguments have a [`valid`]({environment:angularApiUrl}/interfaces/IGridEditEventArgs.html#valid) property and can be canceled accordingly. How it is used can be seen in the [Cross-field Validation example](#cross-field-example)
+
 
 
 ```html
 <igx-grid (cellEdit)='cellEdit($event)' ...>
 ```
+
+
+
+
 
 
 ```ts
@@ -154,14 +175,21 @@ public cellEdit(evt) {
 The below example demonstrates the above-mentioned customization options.
 
 
-<iframe height="570px" src="https://www.infragistics.com/angular-demos/grid/grid-validator-service-extended/" title="Angular Grid Custom Validation Example" loading="lazy"></iframe>
+<code-view style="height:570px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-validator-service-extended/" alt="Angular Grid Custom Validation Example">
+</code-view>
 
 <div class="divider--half"></div>
+
+
+
 
 ## Cross-field validation
 
 In some scenarios validation of one field may depend on the value of another field in the record.
 In that case a custom validator can be used to compare the values in the record via their shared `FormGroup`.
+
 
 
 The below sample demonstrates a cross-field validation between different field of the same record. It checks the dates validity compared to the current date and between the active and created on date of the record as well as the deals won/lost ration for each employee. All errors are collected in a separate pinned column that shows that the record is invalid and displays the related errors.
@@ -214,7 +242,7 @@ public calculateDealsRatio(dealsWon, dealsLost) {
 }
 ```
 
-The cross-field validator can be added to the `formGroup` of the row from [`formGroupCreated`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#formGroupCreated) event, which returns the new `formGroup` for each row when entering edit mode:
+The cross-field validator can be added to the `formGroup` of the row from [`formGroupCreated`]({environment:angularApiUrl}/classes/IgxGridComponent.html#formGroupCreated) event, which returns the new `formGroup` for each row when entering edit mode:
 
 ```html
 <igx-grid #grid1 [data]="transactionData" [width]="'100%'" [height]="'480px'" [autoGenerate]="false" 
@@ -278,12 +306,26 @@ public stateMessage(cell: CellType) {
 ```
 
 
+
+
+
+
+
+
 ### Cross-field example
+
 
 
 The below sample demonstrates the cross-field validation in action.
 
-<iframe height="620px" src="https://www.infragistics.com/angular-demos/grid/grid-cross-field-validator-service/" title="Angular Grid Cross-field Validation Example" loading="lazy"></iframe>
+<code-view style="height:620px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-cross-field-validator-service/" alt="Angular Grid Cross-field Validation Example">
+</code-view>
+
+
+
+
 
 
 <div class="divider--half"></div>
@@ -309,10 +351,10 @@ The first thing we need to do is import the `themes/index` file - this gives us 
 
 ### Include the styles
 
-In order to change the error color you can use the css variable `--ig-error-500`:
+In order to change the error color you can use the css variable `--igx-error-500`:
 
 ```scss
---ig-error-500: 34, 80%, 63%;
+--igx-error-500: 34, 80%, 63%;
 ```
 
 ### Custom Templates
@@ -352,10 +394,27 @@ public cellStyles = {
 ```
 
 
+
+
+
+
+
+
+
 ### Demo
 
 
-<iframe height="560px" src="https://www.infragistics.com/angular-demos/grid/grid-validation-style/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:560px"
+           no-theming
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-validation-style/" >
+</code-view>
+
+
+
+
+
 
 
 <div class="divider--half"></div>
@@ -363,9 +422,9 @@ public cellStyles = {
 
 ## API References
 
-- [IgxBaseTransactionService](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxbasetransactionservice.html)
-- [IgxGridComponent](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxgridcomponent.html)
-- [IgxColumnComponent](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html)
+- [IgxBaseTransactionService]({environment:angularApiUrl}/classes/igxbasetransactionservice.html)
+- [IgxGridComponent]({environment:angularApiUrl}/classes/igxgridcomponent.html)
+- [IgxColumnComponent]({environment:angularApiUrl}/classes/igxcolumncomponent.html)
 
 ## Known Issues and Limitations
 
@@ -376,7 +435,7 @@ public cellStyles = {
 ## Additional Resources
 
 - [Build CRUD operations with igxGrid](../general/how-to/how-to-perform-crud.md)
-- [Grid Overview](grid/grid.md)
+- [Grid Overview](grid.md)
 - [Grid Editing](editing.md)
 - [Grid Row Editing](row-editing.md)
 - [Grid Row Adding](row-adding.md)

@@ -1,9 +1,11 @@
 ---
 title: Excel Style Filtering in Angular Data Grid- Ignite UI for Angular
-description: >-
-  Learn how to configure Excel filtering in Angular Data Grid. You can enable/disable various options and customize the
-  Excel style filter menu the way you want.
+_description: Learn how to configure Excel filtering in Angular Data Grid. You can enable/disable various options and customize the Excel style filter menu the way you want.
+_keywords: excel like filter, igniteui for angular, infragistics
+_license: commercial
 ---
+
+
 
 
 # Excel Filtering in Angular Grid
@@ -13,14 +15,22 @@ The grid Excel filtering provides an Excel like filtering UI for any Angular tab
 ## Angular Grid Excel Style Filtering Example
 
 
-<iframe height="950px" src="https://www.infragistics.com/angular-demos/grid/grid-excel-style-filtering-sample-1/" title="Angular Grid Excel Style Filtering Example" loading="lazy"></iframe>
+
+<code-view style="height:950px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-excel-style-filtering-sample-1/" alt="Angular Grid Excel Style Filtering Example">
+</code-view>
+
+
+
 
 
 <div class="divider--half"></div>
 
 ## Usage
 
-To turn on the grid excel filtering, two inputs should be set. The [`allowFiltering`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#allowFiltering) should be set to `true` and the [`filterMode`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#filterMode) should be set to `excelStyleFilter`.
+To turn on the grid excel filtering, two inputs should be set. The [`allowFiltering`]({environment:angularApiUrl}/classes/igxgridcomponent.html#allowFiltering) should be set to `true` and the [`filterMode`]({environment:angularApiUrl}/classes/igxgridcomponent.html#filterMode) should be set to `excelStyleFilter`.
+
 
 
 ```html
@@ -29,11 +39,14 @@ To turn on the grid excel filtering, two inputs should be set. The [`allowFilter
 ```
 
 
+
+
+
 ## Interactions
 
 In order to open the filter menu for a particular column, the Angular filter icon in the header should be clicked. Additionally, you can use the `Ctrl + Shift + L` combination on a selected header. If the column can be sorted, pinned, moved, selected or hidden along with the filtering functionality, there will be buttons available for the features that are turned on.
 
-If no filter is applied, all the items in the list will be selected. They can be filtered from the input above the list. In order to filter the data, you can select/deselect the items in the list and either click the Apply button, or press `Enter`. The filtering applied through the list items creates filter expressions with `equals` operator and the logic operator between the expressions is [`OR`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/enums/filteringlogic.html#or).
+If no filter is applied, all the items in the list will be selected. They can be filtered from the input above the list. In order to filter the data, you can select/deselect the items in the list and either click the Apply button, or press `Enter`. The filtering applied through the list items creates filter expressions with `equals` operator and the logic operator between the expressions is [`OR`]({environment:angularApiUrl}/enums/filteringlogic.html#or).
 
 If you type something in the search box and apply the filter, only the items that match the search criteria will be selected. If you want to add items to the currently filtered ones, however, you should select the option `Add current selection to filter`.
 
@@ -46,7 +59,8 @@ To apply a filter with different expressions, you can click the **Text filter**,
 
 ## Configure Menu Features
 
-Sorting, pinning and hiding features can be removed from the filter menu using the corresponding inputs: [`sortable`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#sortable), [`selected`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#selected), [`disablePinning`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#disablePinning), [`disableHiding`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#disableHiding).
+Sorting, pinning and hiding features can be removed from the filter menu using the corresponding inputs: [`sortable`]({environment:angularApiUrl}/classes/igxcolumncomponent.html#sortable), [`selected`]({environment:angularApiUrl}/classes/igxcolumncomponent.html#selected), [`disablePinning`]({environment:angularApiUrl}/classes/igxcolumncomponent.html#disablePinning), [`disableHiding`]({environment:angularApiUrl}/classes/igxcolumncomponent.html#disableHiding).
+
 
 
 ```html
@@ -66,12 +80,22 @@ Sorting, pinning and hiding features can be removed from the filter menu using t
 
 <div class="divider--half"></div>
 
-In the sample below **Product Name** and **Discontinued** columns have all four features enabled, **Quantity Per Unit** have all three disabled, **Unit Price** has only sorting and **Order Date** has only pinning and hiding and all are [`selectable`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html#selectable).
+In the sample below **Product Name** and **Discontinued** columns have all four features enabled, **Quantity Per Unit** have all three disabled, **Unit Price** has only sorting and **Order Date** has only pinning and hiding and all are [`selectable`]({environment:angularApiUrl}/classes/igxcolumncomponent.html#selectable).
+
+
+
 
 <div class="divider--half"></div>
 
 
-<iframe height="900px" src="https://www.infragistics.com/angular-demos/grid/grid-excel-style-filtering-sample-2/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:900px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-excel-style-filtering-sample-2/" >
+</code-view>
+
+
+
 
 
 <div class="divider--half"></div>
@@ -85,7 +109,8 @@ If you want to further customize the Excel style filter menu without disabling t
 
 You could either re-template only one of those areas or both of them. You could put any custom content inside those directives or you could use any of our built-in Excel style filtering components.
 
-The following code demonstrates how to define a custom Excel style filter menu using the [`igx-excel-style-header`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxexcelstyleheadercomponent.html), [`igx-excel-style-sorting`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxexcelstylesortingcomponent.html) and [`igx-excel-style-search`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxexcelstylesearchcomponent.html) components.
+The following code demonstrates how to define a custom Excel style filter menu using the [`igx-excel-style-header`]({environment:angularApiUrl}/classes/igxexcelstyleheadercomponent.html), [`igx-excel-style-sorting`]({environment:angularApiUrl}/classes/igxexcelstylesortingcomponent.html) and [`igx-excel-style-search`]({environment:angularApiUrl}/classes/igxexcelstylesearchcomponent.html) components.
+
 
 
 ```html
@@ -112,6 +137,9 @@ The following code demonstrates how to define a custom Excel style filter menu u
 ```
 
 
+
+
+
 You could also re-template the Excel style filtering icon in the column header using the `igxExcelStyleHeaderIcon` directive:
 
 ```html
@@ -125,20 +153,27 @@ You could also re-template the Excel style filtering icon in the column header u
 <div class="divider--half"></div>
 
 
-<iframe height="700px" src="https://www.infragistics.com/angular-demos/grid/grid-excel-style-filtering-sample-3/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:700px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-excel-style-filtering-sample-3/" >
+</code-view>
+
+
+
 
 
 Here is the full list of Excel style filtering components that you could use:
 
-- [`igx-excel-style-header`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxexcelstyleheadercomponent.html)
-- [`igx-excel-style-sorting`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxexcelstylesortingcomponent.html)
-- [`igx-excel-style-moving`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxexcelstylemovingcomponent.html)
-- [`igx-excel-style-pinning`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxexcelstylepinningcomponent.html)
-- [`igx-excel-style-hiding`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxexcelstylehidingcomponent.html)
-- [`igx-excel-style-selecting`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxexcelstyleselectingcomponent.html)
-- [`igx-excel-style-clear-filters`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxexcelstyleclearfilterscomponent.html)
-- [`igx-excel-style-conditional-filter`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxexcelstyleconditionalfiltercomponent.html)
-- [`igx-excel-style-search`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxexcelstylesearchcomponent.html)
+- [`igx-excel-style-header`]({environment:angularApiUrl}/classes/igxexcelstyleheadercomponent.html)
+- [`igx-excel-style-sorting`]({environment:angularApiUrl}/classes/igxexcelstylesortingcomponent.html)
+- [`igx-excel-style-moving`]({environment:angularApiUrl}/classes/igxexcelstylemovingcomponent.html)
+- [`igx-excel-style-pinning`]({environment:angularApiUrl}/classes/igxexcelstylepinningcomponent.html)
+- [`igx-excel-style-hiding`]({environment:angularApiUrl}/classes/igxexcelstylehidingcomponent.html)
+- [`igx-excel-style-selecting`]({environment:angularApiUrl}/classes/igxexcelstyleselectingcomponent.html)
+- [`igx-excel-style-clear-filters`]({environment:angularApiUrl}/classes/igxexcelstyleclearfilterscomponent.html)
+- [`igx-excel-style-conditional-filter`]({environment:angularApiUrl}/classes/igxexcelstyleconditionalfiltercomponent.html)
+- [`igx-excel-style-search`]({environment:angularApiUrl}/classes/igxexcelstylesearchcomponent.html)
 
 <div class="divider--half"></div>
 
@@ -148,14 +183,25 @@ The list items inside the Excel Style Filtering dialog represent the unique valu
 
 ## Formatted Values Filtering Strategy
 
-By default, the Grid component filters the data based on the original cell values, however in some cases you may want to filter the data based on the formatted values.  In order to do that you can use the [`FormattedValuesFilteringStrategy`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/formattedvaluesfilteringstrategy.html).   The following sample demonstrates how to format the numeric values of a column as strings and filter the Grid based on the string values:
+By default, the Grid component filters the data based on the original cell values, however in some cases you may want to filter the data based on the formatted values.  In order to do that you can use the [`FormattedValuesFilteringStrategy`]({environment:angularApiUrl}/classes/formattedvaluesfilteringstrategy.html).   The following sample demonstrates how to format the numeric values of a column as strings and filter the Grid based on the string values:
 
 
-<iframe height="650px" src="https://www.infragistics.com/angular-demos/grid/grid-formatted-filtering-strategy/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:650px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-formatted-filtering-strategy/" >
+</code-view>
+
+
+
+
+
 
 
 >[!NOTE]
 >The formatted values filtering strategy won't work correctly if you have more than one column bound to the same field from your data and one of the columns has a formatter.
+
+
 
 
 ## External Excel Style filtering
@@ -165,14 +211,25 @@ As you see at the demos above the default appearance of the Excel Style filterin
 ### Demo
 
 
-<iframe height="670px" src="https://www.infragistics.com/angular-demos/grid/grid-external-excel-style-filtering/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:670px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-external-excel-style-filtering/" >
+</code-view>
+
+
+
+
+
+
 
 
 <div class="divider--half"></div>
 
 ### Usage
 
-In order to configure the Excel style filtering component, you should set its [`column`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxgridexcelstylefilteringcomponent.html#column) property to one of the Grid's columns. In the sample above, we have bound the [`column`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxgridexcelstylefilteringcomponent.html#column) property to the value of an IgxSelectComponent that displays the Grid's columns.
+In order to configure the Excel style filtering component, you should set its [`column`]({environment:angularApiUrl}/classes/igxgridexcelstylefilteringcomponent.html#column) property to one of the Grid's columns. In the sample above, we have bound the [`column`]({environment:angularApiUrl}/classes/igxgridexcelstylefilteringcomponent.html#column) property to the value of an IgxSelectComponent that displays the Grid's columns.
+
 
 
 ```html
@@ -188,15 +245,27 @@ In order to configure the Excel style filtering component, you should set its [`
 ```
 
 
+
+
+
 ## External Outlet
 
 The Grid's [`z-index`](https://developer.mozilla.org/en-US/docs/Web/CSS/z-index) creates separate stacking context for each grid in the DOM. This ensures that all descendant elements of the grid will render as intended, without overlapping one another.
-However, elements that go outside of the grid (e.g. Excel Style filter) will conflict with outside elements with the same `z-index` (e.g. having two grids one under another) resulting in false rendering. The solution for this issue is to set the [`outlet`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#outlet) property to an external outlet directive which allows the overlay elements to always appear on top.
+However, elements that go outside of the grid (e.g. Excel Style filter) will conflict with outside elements with the same `z-index` (e.g. having two grids one under another) resulting in false rendering. The solution for this issue is to set the [`outlet`]({environment:angularApiUrl}/classes/igxgridcomponent.html#outlet) property to an external outlet directive which allows the overlay elements to always appear on top.
 
 ### Demo
 
 
-<iframe height="700px" src="https://www.infragistics.com/angular-demos/grid/grid-external-outlet/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:700px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-external-outlet/" >
+</code-view>
+
+
+
+
+
 
 
 ## Styling
@@ -226,15 +295,11 @@ $custom-grid: grid-theme(
 We obviously have a lot more components inside the excel like filtering dialog, such as buttons, checkboxes, a list and even a drop-down. In order to style them, we need to create a separate theme for each one:
 
 ```scss
-$custom-button: contained-button-theme(
+$custom-button: button-theme(
   $background: #ffcd0f,
   $foreground: #292826,
   $hover-background: #292826,
   $hover-foreground: #ffcd0f
-);
-
-$flat-custom-button: flat-button-theme(
-  $foreground: #ffcd0f,
 );
 
 $custom-checkbox: checkbox-theme(
@@ -265,28 +330,26 @@ $custom-list: list-theme(
 ```
 
 >[!NOTE]
->Instead of hardcoding the color values like we just did, we can achieve greater flexibility in terms of colors by using the [`palette`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/palettes#function-palette) and [`color`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/palettes#function-color) functions. Please refer to [`Palettes`](../themes/sass/palettes.md) topic for detailed guidance on how to use them.
+>Instead of hardcoding the color values like we just did, we can achieve greater flexibility in terms of colors by using the [`palette`]({environment:sassApiUrl}/palettes#function-palette) and [`color`]({environment:sassApiUrl}/palettes#function-color) functions. Please refer to [`Palettes`](../themes/sass/palettes.md) topic for detailed guidance on how to use them.
 
-In this example we only changed some of the parameters for the listed components, but the [`button-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-button-theme), [`checkbox-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-checkbox-theme), [`drop-down-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-drop-down-theme), [`input-group-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-input-group-theme), [`list-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-list-theme) themes provide way more parameters to control their respective styling.
+In this example we only changed some of the parameters for the listed components, but the [`button-theme`]({environment:sassApiUrl}/themes#function-button-theme), [`checkbox-theme`]({environment:sassApiUrl}/themes#function-checkbox-theme), [`drop-down-theme`]({environment:sassApiUrl}/themes#function-drop-down-theme), [`input-group-theme`]({environment:sassApiUrl}/themes#function-input-group-theme), [`list-theme`]({environment:sassApiUrl}/themes#function-list-theme) themes provide way more parameters to control their respective styling.
 
 The last step is to **include** each component’s custom theme. We will also set the color property for the input's placeholder.
 
 ```scss
-:host {
-    @include tokens($custom-grid);
-    @include tokens($custom-drop-down);
+@include css-vars($custom-grid);
+@include css-vars($custom-drop-down);
 
-    .igx-excel-filter, 
-    .igx-excel-filter__secondary {
-        @include tokens($custom-button);
-        @include tokens($custom-checkbox);
-        @include tokens($custom-input-group);
-        @include tokens($custom-list);
+.igx-excel-filter, 
+.igx-excel-filter__secondary {
+  @include css-vars($custom-button);
+  @include css-vars($custom-checkbox);
+  @include css-vars($custom-input-group);
+  @include css-vars($custom-list);
 
-        .igx-input-group__input::placeholder {
-            color: #ffcd0f;
-        }
-    }
+  .igx-input-group__input::placeholder {
+    color: #ffcd0f;
+  }
 }
 ```
 
@@ -298,16 +361,16 @@ The last step is to **include** each component’s custom theme. We will also se
 ```scss
 :host {
   ::ng-deep {
-    @include tokens($custom-grid);
-    @include tokens($custom-drop-down);
+    @include css-vars($custom-grid);
+    @include css-vars($custom-drop-down);
+
 
     .igx-excel-filter,
     .igx-excel-filter__secondary {
-      @include tokens($custom-button);
-      @include tokens($flat-custom-button);
-      @include tokens($custom-checkbox);
-      @include tokens($custom-input-group);
-      @include tokens($custom-list);
+      @include css-vars($custom-button);
+      @include css-vars($custom-checkbox);
+      @include css-vars($custom-input-group);
+      @include css-vars($custom-list);
       
       .igx-input-group__input::placeholder {
         color: #ffcd0f;
@@ -320,7 +383,15 @@ The last step is to **include** each component’s custom theme. We will also se
 ### Demo
 
 
-<iframe height="950px" src="https://www.infragistics.com/angular-demos/grid/grid-excel-style-filtering-style/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:950px"
+           no-theming
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-excel-style-filtering-style/" >
+</code-view>
+
+
+
 
 
 >[!NOTE]
@@ -331,15 +402,15 @@ The last step is to **include** each component’s custom theme. We will also se
 
 <div class="divider--half"></div>
 
-- [IgxColumnComponent](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html)
-- [Grid API](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html)
-- [Grid Styles](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-grid-theme)
+- [IgxColumnComponent]({environment:angularApiUrl}/classes/igxcolumncomponent.html)
+- [IgxGridComponent API]({environment:angularApiUrl}/classes/igxgridcomponent.html)
+- [IgxGridComponent Styles]({environment:sassApiUrl}/themes#function-grid-theme)
 
 ## Additional Resources
 
 <div class="divider--half"></div>
 
-- [Grid overview](grid/grid.md)
+- [Grid overview](grid.md)
 - [Virtualization and Performance](virtualization.md)
 - [Paging](paging.md)
 - [Sorting](sorting.md)

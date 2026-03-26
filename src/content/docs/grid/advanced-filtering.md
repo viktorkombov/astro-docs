@@ -1,9 +1,12 @@
 ---
 title: Advanced Filtering in Angular Data Grid - Ignite UI for Angular
-description: >-
-  Learn how to configure advanced filter of data with the Angular table. The grid advanced filtering is more convenient
-  and engaging than ever.
+_description: Learn how to configure advanced filter of data with the Angular table. The grid advanced filtering is more convenient and engaging than ever.
+_keywords: advanced filter, igniteui for angular, infragistics
+_license: commercial
 ---
+
+
+
 
 
 # Angular Grid Advanced Filtering
@@ -13,20 +16,28 @@ The Advanced filtering provides a dialog which allows the creation of groups wit
 ## Angular Grid Advanced Filtering Example
 
 
-<iframe height="530px" src="https://www.infragistics.com/angular-demos/grid/grid-advanced-filtering/" title="Angular Grid Advanced Filtering Example" loading="lazy"></iframe>
+
+<code-view style="height:530px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-advanced-filtering/" alt="Angular Grid Advanced Filtering Example">
+</code-view>
+
+
+
 
 
 <div class="divider--half"></div>
 
 ## Interaction
 
-In order to open the advanced filtering dialog, the **Advanced Filtering** button in the grid toolbar should be clicked. The dialog is using the [`IgxQueryBuilder`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxquerybuildercomponent.html) component to generate,display and edit the filtering logic. You can have a look at the [`Query Builder topic`](../query-builder.md#getting-started-with-ignite-ui-for-angular-query-builder) for details on the interaction process.
+In order to open the advanced filtering dialog, the **Advanced Filtering** button in the grid toolbar should be clicked. The dialog is using the [`IgxQueryBuilder`]({environment:angularApiUrl}/classes/igxquerybuildercomponent.html) component to generate,display and edit the filtering logic. You can have a look at the [`Query Builder topic`](../query-builder.md#getting-started-with-ignite-ui-for-angular-query-builder) for details on the interaction process.
 
 In order to filter the data once you are ready with creating the filtering conditions and groups, you should click the **Apply** button. If you have modified the advanced filter, but you don't want to preserve the changes, you should click the **Cancel** button. You could also clear the advanced filter by clicking the **Clear Filter** button.
 
 ## Usage
 
-To enable the advanced filtering, the [`allowAdvancedFiltering`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#allowAdvancedFiltering) input property should be set to `true`.
+To enable the advanced filtering, the [`allowAdvancedFiltering`]({environment:angularApiUrl}/classes/igxgridcomponent.html#allowAdvancedFiltering) input property should be set to `true`.
+
 
 
 ```html
@@ -36,7 +47,11 @@ To enable the advanced filtering, the [`allowAdvancedFiltering`](https://www.inf
 ```
 
 
-The advanced filtering generates a [`FilteringExpressionsTree`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/filteringexpressionstree.html) which is stored in the [`advancedFilteringExpressionsTree`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#advancedFilteringExpressionsTree) input property. You could use this property to set an initial state of the advanced filtering.
+
+
+
+The advanced filtering generates a [`FilteringExpressionsTree`]({environment:angularApiUrl}/classes/filteringexpressionstree.html) which is stored in the [`advancedFilteringExpressionsTree`]({environment:angularApiUrl}/classes/igxgridcomponent.html#advancedFilteringExpressionsTree) input property. You could use this property to set an initial state of the advanced filtering.
+
 
 
 ```typescript
@@ -68,7 +83,10 @@ ngAfterViewInit(): void {
 ```
 
 
-In case you don't want to show the Grid toolbar, you could use the [`openAdvancedFilteringDialog`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#openAdvancedFilteringDialog) and [`closeAdvancedFilteringDialog`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html#closeAdvancedFilteringDialog) methods to open and close the advanced filtering dialog programmatically.
+
+
+
+In case you don't want to show the Grid toolbar, you could use the [`openAdvancedFilteringDialog`]({environment:angularApiUrl}/classes/igxgridcomponent.html#openAdvancedFilteringDialog) and [`closeAdvancedFilteringDialog`]({environment:angularApiUrl}/classes/igxgridcomponent.html#closeAdvancedFilteringDialog) methods to open and close the advanced filtering dialog programmatically.
 
 >[!NOTE]
 >You can enable both the `quickFilter`/`excelStyleFilter` and the advanced filtering user interfaces in the Grid. Both filtering user interfaces will work independently of one another. The final filtered result in the Grid is the intersection between the results of the two filters.
@@ -81,18 +99,31 @@ As you see the demo above the Advanced filtering dialog is hosted in an overlay 
 ### Demo
 
 
-<iframe height="750px" src="https://www.infragistics.com/angular-demos/grid/grid-external-advanced-filtering/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:750px"
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-external-advanced-filtering/" >
+</code-view>
+
+
+
+
+
 
 
 ### Usage
 
-It's super easy to configure the advanced filtering to work outside of the Grid. All you need to do is to create the dialog and set its [`grid`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxgridtoolbaradvancedfilteringcomponent.html#grid) property:
+It's super easy to configure the advanced filtering to work outside of the Grid. All you need to do is to create the dialog and set its [`grid`]({environment:angularApiUrl}/classes/igxgridtoolbaradvancedfilteringcomponent.html#grid) property:
+
 
 
 ```html
 <igx-advanced-filtering-dialog [grid]="grid1">
 </igx-advanced-filtering-dialog>
 ```
+
+
+
 
 
 You can also see how our [drag and drop App Builder™](https://www.infragistics.com/products/appbuilder) can streamline the entire design-to-Angular-code story.
@@ -110,7 +141,7 @@ To get started with styling the Advanced Filtering dialog, we need to import the
 // @import '~igniteui-angular/lib/core/styles/themes/index';
 ```
 
-Since the Advanced Filtering dialog uses the [`IgxQueryBuilder`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxquerybuildercomponent.html) component, you can use the [`query-builder-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#query-builder-theme) to style it. To style the header title, you can create a custom theme that extends the [`query-builder-theme`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#query-builder-theme) and set the `$header-foreground` parameter.
+Since the Advanced Filtering dialog uses the [`IgxQueryBuilder`]({environment:angularApiUrl}/classes/igxquerybuildercomponent.html) component, you can use the [`query-builder-theme`]({environment:sassApiUrl}/themes#query-builder-theme) to style it. To style the header title, you can create a custom theme that extends the [`query-builder-theme`]({environment:sassApiUrl}/themes#query-builder-theme) and set the `$header-foreground` parameter.
 
 ```scss
 $custom-query-builder: query-builder-theme(
@@ -119,7 +150,7 @@ $custom-query-builder: query-builder-theme(
 ```
 
 >[!NOTE]
->Instead of hardcoding the color values like we just did, we can achieve greater flexibility in terms of colors by using the [`palette`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/palettes#function-palette) and [`color`](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/palettes#function-color) functions. Please refer to [`Palettes`](../themes/sass/palettes.md) topic for detailed guidance on how to use them.
+>Instead of hardcoding the color values like we just did, we can achieve greater flexibility in terms of colors by using the [`palette`]({environment:sassApiUrl}/palettes#function-palette) and [`color`]({environment:sassApiUrl}/palettes#function-color) functions. Please refer to [`Palettes`](../themes/sass/palettes.md) topic for detailed guidance on how to use them.
 
 The last step is to **include** the component theme in our application.
 
@@ -134,7 +165,7 @@ $custom-query-builder: query-builder-theme(
 );
 
 igx-advanced-filtering-dialog {
-  @include tokens($custom-query-builder);
+  @include css-vars($custom-query-builder);
 }
 ```
 
@@ -156,7 +187,7 @@ $custom-query-builder: query-builder-theme(
 :host {
   ::ng-deep {
     igx-advanced-filtering-dialog {
-      @include tokens($custom-query-builder);
+      @include css-vars($custom-query-builder);
     }
   }
 }
@@ -165,7 +196,15 @@ $custom-query-builder: query-builder-theme(
 ### Demo
 
 
-<iframe height="530px" src="https://www.infragistics.com/angular-demos/grid/grid-advanced-filtering-style/" title="Demo" loading="lazy"></iframe>
+
+<code-view style="height:530px"
+           no-theming
+           data-demos-base-url="{environment:demosBaseUrl}"
+           iframe-src="{environment:demosBaseUrl}/grid/grid-advanced-filtering-style/" >
+</code-view>
+
+
+
 
 
 >[!NOTE]
@@ -176,15 +215,15 @@ $custom-query-builder: query-builder-theme(
 
 <div class="divider--half"></div>
 
-- [IgxColumnComponent](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxcolumncomponent.html)
-- [Grid API](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/IgxGridComponent.html)
-- [Grid Styles](https://www.infragistics.com/products/ignite-ui-angular/docs/sass/latest/themes#function-grid-theme)
+- [IgxColumnComponent]({environment:angularApiUrl}/classes/igxcolumncomponent.html)
+- [IgxGridComponent API]({environment:angularApiUrl}/classes/igxgridcomponent.html)
+- [IgxGridComponent Styles]({environment:sassApiUrl}/themes#function-grid-theme)
 
 ## Additional Resources
 
 <div class="divider--half"></div>
 
-- [Grid overview](grid/grid.md)
+- [Grid overview](grid.md)
 - [Filtering](filtering.md)
 - [Excel Style Filtering](excel-style-filtering.md)
 - [Virtualization and Performance](virtualization.md)
