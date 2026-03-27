@@ -4,9 +4,12 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
+    "dev:jp": "cross-env LANG_CODE=jp astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "build:jp": "cross-env LANG_CODE=jp astro build",
     "preview": "astro preview",
+    "preview:jp": "cross-env LANG_CODE=jp astro preview",
     "astro": "astro"
   },
   "dependencies": {
@@ -16,6 +19,7 @@
     "sharp": "^0.34.2"
   },
   "devDependencies": {
+    "cross-env": "^7.0.3",
     "js-yaml": "^4.1.1",
     "sass-embedded": "^1.98.0"
   }

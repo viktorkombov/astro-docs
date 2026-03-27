@@ -70,9 +70,9 @@ function evaluateCondition(condition, context) {
 }
 
 /**
- * Recursively process all @@if(condition){…} blocks in content.
+ * Recursively process all `@@if(condition){…}` blocks in content.
  * Uses brace-depth counting to find matching closing `}` so nested
- * @@if blocks and balanced `{…}` inside content (e.g. code snippets,
+ * `@@if` blocks and balanced `{…}` inside content (e.g. code snippets,
  * {environment:…} tokens) are handled correctly.
  * @param {string} content
  * @param {Record<string, string>} context
@@ -105,7 +105,7 @@ function processIfBlocks(content, context) {
 }
 
 /**
- * Process a single template: evaluate @@if blocks then substitute @@variables.
+ * Process a single template: evaluate `@@if` blocks then substitute `@@variables`.
  * @param {string} content
  * @param {Record<string, string>} context
  * @returns {string}
@@ -134,12 +134,14 @@ function processTemplate(content, context) {
  * Generate all grid variant pages from src/grids_templates/*.md.
  * Templates live outside the content collection to prevent Astro from scanning them.
  *
- * @param {string} docsDir - Absolute path to the docs content directory
- *                           (e.g. path.resolve('./src/content/docs')).
+ * @param {string} docsDir - Absolute path to the docs content directory.
+ * @param {string} [templatesDir] - Absolute path to the grids_templates directory.
+ *                                  Defaults to two levels up from docsDir + '/grids_templates'.
  */
-export function generateGridTopics(docsDir) {
-    // Templates sit one level up from docsDir, outside Astro's content collection scan.
-    const templatesDir = path.join(docsDir, '..', '..', 'grids_templates');
+export function generateGridTopics(docsDir, templatesDir) {
+    // Default: two levels up from docsDir (works for src/content/docs layout).
+    // Pass an explicit path when the content is nested deeper.
+    templatesDir = templatesDir ?? path.join(docsDir, '..', '..', 'grids_templates');
 
     if (!fs.existsSync(templatesDir)) {
         console.warn(`[generate-grids] grids_templates dir not found: ${templatesDir}`);

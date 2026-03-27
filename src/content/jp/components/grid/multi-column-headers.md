@@ -1,0 +1,294 @@
+
+---
+title: Angular の複数列ヘッダー - Ignite UI for Angular
+_description: Ignite UI for Angular グリッドを使用して列ヘッダーを共通の階層ヘッダーの下に配置し、それらを複数のヘッダーに結合することで、列ヘッダーのグループ化を開始します。
+_keywords: column headers, ignite ui for angular, infragistics
+_language: ja
+---
+
+
+
+
+# Angular Grid 複数列ヘッダーの概要
+
+[`IgxGrid`]({environment:angularApiUrl}/classes/igxgridcomponent.html) は、共通の列ヘッダー下で行のグループ化が可能な`複数列ヘッダー`をサポートします。各複数列ヘッダーグループは、マテリアル UI グリッド内でその他複数のグループや列を組み合わせることができます。
+
+## Angular Grid 複数列ヘッダーの例
+
+
+
+<code-view style="height:550px" 
+           data-demos-base-url="{environment:demosBaseUrl}" 
+           iframe-src="{environment:demosBaseUrl}/grid/multi-column-headers" alt="Angular Grid 複数列ヘッダーの例">
+</code-view>
+
+
+
+
+
+`Multi-column header` の宣言は列セットを [`igx-column-group`]({environment:angularApiUrl}/classes/igxcolumngroupcomponent.html) コンポーネントと渡された [`header`]({environment:angularApiUrl}/classes/igxcolumngroupcomponent.html#header) タイトルにラップして行います。
+
+
+```html
+<igx-grid [data]="data" [allowFiltering]="true">
+    <igx-column-group header="Contact Information">
+        <igx-column sortable="true" resizable="true" field="Phone"></igx-column>
+        <igx-column sortable="true" resizable="true" field="Fax"></igx-column>
+        <igx-column sortable="true" resizable="true" field="PostalCode"></igx-column>
+    </igx-column-group>
+</igx-grid>
+```
+
+
+
+
+ネスト ヘッダーの `n-th` レベルは、上記の宣言に従います。[`igx-column-group`]({environment:angularApiUrl}/classes/igxcolumngroupcomponent.html) をネストしてください。
+
+
+```html
+<igx-grid [data]="data" [allowFiltering]="true" [moving]="true">
+    <igx-column-group header="General Information">
+        <igx-column sortable="true" resizable="true" field="CompanyName"></igx-column>
+        <igx-column-group header="Person Details">
+            <igx-column [pinned]="false" sortable="true" resizable="true" field="ContactName"></igx-column>
+            <igx-column sortable="true" resizable="true" field="ContactTitle"></igx-column>
+        </igx-column-group>
+    </igx-column-group>
+</igx-grid>
+```
+
+
+
+
+各 [`igx-column-group`]({environment:angularApiUrl}/classes/igxcolumngroupcomponent.html) は、[`移動`](column-moving.md)、[`ピン固定`](column-pinning.md) と [`非表示`](column-hiding.md) をサポートします。
+> [!NOTE]
+> 列セットと列グループがある場合、ピン固定は列の一番上の親レベルでのみ可能です。ネストした `column groups` や `columns` のピン固定はできません。<br />
+> 複数列ヘッダーでのピン固定を使用すると、グループ全体がピン固定されることに注意してください。<br />
+> `columns` と `column groups` 間の移動は、階層の同じレベルで同じ `group` の場合のみです。<br />
+> `columns/column-groups` が現在の `group` でラップされない場合 (**一番上のレベル** `columns` の場合)、表示列全体の移動はできません。
+
+
+```html
+<igx-grid [data]="data" [allowFiltering]="true" [moving]="true">
+    <igx-column-group [pinned]="true" header="General Information">
+        <igx-column sortable="true" resizable="true" field="CompanyName"></igx-column>
+    </igx-column-group>
+    <igx-column sortable="true" resizable="true" field="Phone"></igx-column>
+    <igx-column sortable="true" resizable="true" field="Fax"></igx-column>
+    <igx-column sortable="true" resizable="true" field="PostalCode"></igx-column>
+</igx-grid>
+```
+
+
+
+
+## 複数列ヘッダー テンプレート
+
+グリッドの各列グループは個別のテンプレートを持つことができます。列グループは、`igxHeader` ディレクティブで装飾された `ng-template` タグを必要とします。
+`ng-template` は、列グループ オブジェクトと共にコンテキストとして提供されています。
+
+```html
+...
+<igx-column-group header="General Information">
+    <ng-template igxHeader let-columnGroup>
+        {{ columnGroup.header | uppercase }}
+    </ng-template>
+    ...
+</igx-column-group>
+...
+```
+
+複数の列グループに対して単一のテンプレートを再利用する場合は、以下のように列グループの [`headerTemplate`]({environment:angularApiUrl}/classes/igxcolumngroupcomponent.html#headerTemplate) プロパティを設定できます。
+
+```html
+<ng-template #columnGroupHeaderTemplate let-columnGroup>
+    {{ columnGroup.header | uppercase }}
+</ng-template>
+
+...
+<igx-column-group header="General Information" [headerTemplate]="columnGroupHeaderTemplate">
+    ...
+</igx-column-group>
+<igx-column-group header="Address Information" [headerTemplate]="columnGroupHeaderTemplate">
+    ...
+</igx-column-group>
+...
+```
+
+> [!NOTE]
+> ヘッダーが再テンプレート化され、対応する列グループが移動可能な場合は、テンプレート要素で **draggable** 属性を **false** に設定する必要があり、これにより適用されるイベントをすべて処理できます。
+
+```html
+<ng-template igxHeader>
+    <igx-icon [attr.draggable]="false" (click)="onClick()"></igx-icon>
+</ng-template>
+```
+
+次のサンプルは、ヘッダー テンプレートを使用して折りたたみ可能な列グループを実装する方法を示しています。
+
+
+
+<code-view style="height:550px" 
+           data-demos-base-url="{environment:demosBaseUrl}" 
+           iframe-src="{environment:demosBaseUrl}/grid/multi-column-header-template" >
+</code-view>
+
+
+
+
+
+## スタイル設定
+
+ソート動作のスタイル設定は、すべてのテーマ関数とコンポーネント ミックスインが存在する `index` ファイルをインポートする必要があります。
+
+```scss
+@use "igniteui-angular/theming" as *;
+
+// 重要: Ignite UI for Angular 13 より前のバージョンは、次を使用してください。
+// @import '~igniteui-angular/lib/core/styles/themes/index';
+```
+
+最も単純なアプローチに従って、[`grid-theme`]({environment:sassApiUrl}/index.html#function-grid-theme)  を拡張する新しいテーマを作成し、`$header-background`、`$header-text-color`、`$header-border-width`、`$header-border-style` および `$header-border-color` パラメーターを受け取ります。
+
+```scss
+$custom-theme: grid-theme(
+    $header-background: #e0f3ff,
+    $header-text-color: #e41c77,
+    $header-border-width: 1px,
+    $header-border-style: solid,
+    $header-border-color: rgba(0, 0, 0, 0.08)
+);
+```
+最後の手順は、それぞれのテーマを持つコンポーネント ミックスインを**含める**ことです。 
+
+```scss
+@include grid($custom-theme);
+```
+
+>[!NOTE]
+ >コンポーネントが [`Emulated`](../themes/sass/component-themes.md#表示のカプセル化) ViewEncapsulation を使用している場合、`::ng-deep` を使用してこのカプセル化を解除する必要があります。
+
+ ```scss
+:host {
+    ::ng-deep {
+        @include grid($custom-theme);
+    }
+}
+```
+
+### カラーパレットの定義
+
+上記のように色の値をハードコーディングする代わりに、[`igx-palette`]({environment:sassApiUrl}/index.html#function-igx-palette) と [`igx-color`]({environment:sassApiUrl}/index.html#function-igx-color) 関数を使用することによって色に関してより高い柔軟性を持つことができます。
+
+`igx-palette` は渡された一次色と二次色に基づいてカラーパレットを生成します。
+
+```scss
+$light-blue-color: #e0f3ff;
+$deep-pink-color: #e41c77;
+
+$custom-palette: palette($primary: $light-blue-color, $deep-pink-color);
+```
+
+次に [`igx-color`]({environment:sassApiUrl}/index.html#function-igx-color) を使用してパレットから簡単に色を取得できます。
+
+```scss
+$custom-theme: grid-theme(
+    $header-background: color($custom-palette, "primary", 500),
+    $header-text-color: color($custom-palette, "secondary", 500),
+    $header-border-width: 1px,
+    $header-border-style: solid,
+    $header-border-color: color($custom-palette, "grays", 200)
+);
+```
+
+>[!NOTE]
+>`igx-color` と `igx-palette` は色の生成や取得のための関数です。使い方の詳細については [`パレット`](../themes/palettes.md) のトピックをご覧ください。
+
+### スキーマの使用
+
+テーマ エンジンを使用して[**スキーマ**](../themes/sass/schemas.md)の利点を活用でき、堅牢で柔軟な構造を構築できます。**スキーマ**はテーマを使用する方法です。
+
+すべてのコンポーネントに提供されている 2 つの定義済みスキーマ (ここでは [`_light-grid`]({environment:sassApiUrl}/index.html#variable-_light-grid)) の 1 つを拡張します。  
+
+```scss
+// Extending the light grid schema
+$custom-grid-schema: extend($_light-grid,
+    (
+        header-background: (igx-color:('primary', 500)),
+        header-text-color: (igx-color:('secondary', 500)),
+        header-border-width: 1px,
+        header-border-style: solid,
+        header-border-color: (igx-color:('grays', 200))
+    )
+);
+```
+
+カスタム スキーマを適用するには、グローバル ([`light`]({environment:sassApiUrl}/index.html#variable-light-schema) または [`dark`]({environment:sassApiUrl}/index.html#variable-dark-schema)) の 1 つを拡張する必要があります。これは基本的にカスタム スキーマでコンポーネントをポイントし、その後それぞれのコンポーネントテーマに追加するものです。
+
+```scss
+Extending the global light-schema
+$my-custom-schema: extend($light-schema, 
+    (
+        igx-grid: $custom-grid-schema
+    )
+);
+
+// Defining our custom theme with the custom schema
+$custom-theme: grid-theme(
+  $palette: $custom-palette,
+  $schema: $my-custom-schema
+);
+```
+
+上記と同じ方法でテーマを含める必要があることに注意してください。
+
+
+### デモ
+
+
+<code-view style="height:500px" 
+           data-demos-base-url="{environment:demosBaseUrl}" 
+           iframe-src="{environment:demosBaseUrl}/grid/multi-column-headers-styling" >
+</code-view>
+
+
+
+
+
+>[!NOTE]
+>このサンプルは、「テーマの変更」から選択したグローバル テーマに影響を受けません。
+
+## 既知の問題と制限
+
+- IE11 で複数列ヘッダーの Grid コンポーネントを使用するには、Angular アプリケーションの polyfill.ts に配列ポリフィルを明示的にインポートする必要があります。
+
+    ```typescript
+    import 'core-js/es7/array';
+    ```
+
+## API リファレンス
+<div class="divider--half"></div>
+
+* [IgxGridComponent]({environment:angularApiUrl}/classes/igxgridcomponent.html)
+* [IgxGridComponent スタイル]({environment:sassApiUrl}/index.html#function-grid-theme)
+* [IgxColumnGroupComponent]({environment:angularApiUrl}/classes/igxcolumngroupcomponent.html)
+<div class="divider--half"></div>
+
+## その他のリソース
+<div class="divider--half"></div>
+
+* [Grid 概要](grid.md)
+* [仮想化とパフォーマンス](virtualization.md)
+* [ページング](paging.md)
+* [フィルタリング](filtering.md)
+* [ソート](sorting.md)
+* [集計](summaries.md)
+* [列のサイズ変更](column-resizing.md)
+* [選択](selection.md)
+* [グループ化](groupby.md)
+
+<div class="divider--half"></div>
+コミュニティに参加して新しいアイデアをご提案ください。
+
+* [Ignite UI for Angular **フォーラム** (英語) ](https://www.infragistics.com/community/forums/f/ignite-ui-for-angular)
+* [Ignite UI for Angular **GitHub** (英語) ](https://github.com/IgniteUI/igniteui-angular)
