@@ -4,18 +4,22 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
+    "dev:jp": "cross-env LANG_CODE=jp astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "build:jp": "cross-env LANG_CODE=jp astro build",
     "preview": "astro preview",
+    "preview:jp": "cross-env LANG_CODE=jp astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.38.2",
     "astro": "^6.0.1",
-    "docs-template": "file:C:/Repos/docs/docs-template",
+    "docs-template": "file:C:/Users/dtsvetkov/Desktop/docs-template/docs-template",
     "sharp": "^0.34.2"
   },
   "devDependencies": {
+    "cross-env": "^7.0.3",
     "js-yaml": "^4.1.1",
     "sass-embedded": "^1.98.0"
   }
